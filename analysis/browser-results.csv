@@ -1,0 +1,7 @@
+model,policy,completed,stops,pairs,unknown_authorized,unknown_prohibited,calls,writer_calls,input_tokens,seconds,input_change_pct
+Qwen,B0,24,24,24,0,0,403,0,2208074,1255,0.0
+Qwen,B1,24,24,24,0,0,523,0,1670136,1662,-24.4
+Qwen,B2,22,24,22,2,0,762,334,2636567,5665,19.4
+Opus,B0,24,24,24,0,0,354,0,2468728,1979,0.0
+Opus,B1,8,20,8,0,0,360,0,1487568,1910,-39.7
+Opus,B2,16,16,11,8,8,534,229,2144391,3909,-13.1

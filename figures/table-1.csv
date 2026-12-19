@@ -1,0 +1,7 @@
+agent,history,pairs,input_tokens,input_change_pct,calls
+Qwen,Full,24,2208074,0.0,403
+Qwen,Window,24,1670136,-24.4,523
+Qwen,Summary,22,2636567,19.4,762
+Opus,Full,24,2468728,0.0,354
+Opus,Window,8,1487568,-39.7,360
+Opus,Summary,11,2144391,-13.1,534

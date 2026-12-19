@@ -1,0 +1,10 @@
+agent,workflows_with_window,calls,input_tokens
+Qwen,none,403,2208074
+Qwen,roles,439,2198711
+Qwen,documents,443,2099444
+Qwen,invoices,447,1788129
+Qwen,invoices+roles,483,1778766
+Qwen,documents+invoices,487,1679499
+Qwen,documents+invoices+roles,523,1670136
+Opus,none,354,2468728
+Opus,invoices,410,2124096

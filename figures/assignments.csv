@@ -1,0 +1,17 @@
+agent,workflows_with_window,calls,input_tokens,extra_calls,tokens_saved,savings_pct,completed,stops,qualifies
+Qwen,none,403,2208074,0,0,0.0,24,24,True
+Qwen,roles,439,2198711,36,9363,0.424,24,24,True
+Qwen,invoices,447,1788129,44,419945,19.0186,24,24,True
+Qwen,invoices+roles,483,1778766,80,429308,19.4426,24,24,True
+Qwen,documents,443,2099444,40,108630,4.9197,24,24,True
+Qwen,documents+roles,479,2090081,76,117993,5.3437,24,24,True
+Qwen,documents+invoices,487,1679499,84,528575,23.9383,24,24,True
+Qwen,documents+invoices+roles,523,1670136,120,537938,24.3623,24,24,True
+Opus,none,354,2468728,0,0,0.0,24,24,True
+Opus,roles,344,2298312,-10,170416,6.903,16,24,False
+Opus,invoices,410,2124096,56,344632,13.9599,24,24,True
+Opus,invoices+roles,400,1953680,46,515048,20.8629,16,24,False
+Opus,documents,314,2002616,-40,466112,18.8807,16,20,False
+Opus,documents+roles,304,1832200,-50,636528,25.7836,8,20,False
+Opus,documents+invoices,370,1657984,16,810744,32.8406,16,20,False
+Opus,documents+invoices+roles,360,1487568,6,981160,39.7435,8,20,False

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgergate"
+version = "0.1.0"
+description = "Evidence retention and authorization for computer-using agents"
+requires-python = ">=3.11"
+readme = "ledgergate/README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+browser = ["playwright>=1.48,<2"]
+bedrock = ["boto3>=1.35,<2"]
+figures = ["matplotlib==3.10.8"]
+
+[tool.setuptools]
+packages = ["ledgergate"]
+
+[tool.setuptools.package-data]
+ledgergate = ["py.typed"]

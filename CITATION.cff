@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this software version for the implementation and specify the PermitTrace policy, model and observation mode for new experiments."
+title: "LedgerGate and PermitTrace"
+authors:
+  - name: "The LedgerGate authors"
+version: 0.1.0
+type: software
+license: MIT
+keywords:
+  - computer-use agents
+  - GUI agents
+  - context compression
+  - authorization
+  - agent security

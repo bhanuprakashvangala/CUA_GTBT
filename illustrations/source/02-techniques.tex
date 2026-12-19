@@ -1,0 +1,50 @@
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,inner sep=0pt,outer sep=0pt]
+\definecolor{obs}{HTML}{233D66}
+\definecolor{ctx}{HTML}{00665F}
+
+% Preserve the original 64 mm panels and 40 mm gap.
+\foreach \offset/\tone/\question/\setexpr in {
+    0/obs/{How does the agent observe the GUI?}/{\mathcal{O}=\{O_1,O_2,\ldots,O_n\}},
+    104/ctx/{What does the agent keep?}/{\mathcal{C}=\{C_1,C_2,\ldots,C_k\}}
+}{
+    \begin{scope}[xshift=\offset mm]
+        \begin{scope}
+            \clip[rounded corners=2.5pt] (0,-7) rectangle (64,24);
+            \fill[\tone!7] (0,11) rectangle (64,24);
+        \end{scope}
+        \draw[\tone!60,line width=.55pt,rounded corners=2.5pt]
+            (0,-7) rectangle (64,24);
+        \node[text=\tone] at (32,20) {\textbf{\question}};
+        \node at (32,14.7) {$\setexpr$};
+        \draw[\tone!40,line width=.45pt] (0,11) -- (64,11);
+        \foreach \y in {5,-1}
+            \draw[\tone!18,line width=.35pt] (3,\y) -- (61,\y);
+        \draw[\tone!25,line width=.4pt] (8.5,9.6) -- (8.5,-5.6);
+    \end{scope}
+}
+
+% A framed letter denotes optical character recognition.
+\newcommand{\ocrmark}{%
+  \begin{tikzpicture}[x=1pt,y=1pt,draw=obs,line cap=round,line width=.65pt]
+    \foreach \sx in {-1,1}
+      \foreach \sy in {-1,1}
+        \draw (2.4*\sx,3.6*\sy) -- (4*\sx,3.6*\sy) -- (4*\sx,2*\sy);
+    \node[text=obs,font=\sffamily\bfseries\fontsize{6}{6}\selectfont] at (0,0) {A};
+  \end{tikzpicture}%
+}
+
+\foreach \i/\lefticon/\lefttext/\righticon/\righttext in {
+    1/{\faIcon{camera}}/{Capture a screenshot}/{\faIcon{crop-alt}}/{Crop a region of interest},
+    2/{\ocrmark}/{Read text from an image (OCR)}/{\faIcon{filter}}/{Extract selected fields},
+    3/{\faIcon{sitemap}}/{Read page elements (DOM)}/{\faIcon{file-alt}}/{Summarize earlier observations}
+}{
+    \node[text=obs] at (4.25,14-6*\i) {$O_{\i}$};
+    \node[text=obs,font=\footnotesize] at (12.25,14-6*\i) {\lefticon};
+    \node[anchor=west] at (15.8,14-6*\i) {\lefttext};
+    \node[text=ctx] at (108.25,14-6*\i) {$C_{\i}$};
+    \node[text=ctx,font=\footnotesize] at (116.25,14-6*\i) {\righticon};
+    \node[anchor=west] at (119.8,14-6*\i) {\righttext};
+}
+\draw[->,>=stealth,thick] (68,6.5) -- (100,6.5)
+    node[midway,above=4pt] {Observations};
+\end{tikzpicture}

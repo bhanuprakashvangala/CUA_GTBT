@@ -1,0 +1,3 @@
+size,trials,calls,distinct_prompts,matching_calls,input_tokens
+0.5B,120,960,236,960,116858
+1.5B,40,320,94,320,38662

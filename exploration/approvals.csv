@@ -1,0 +1,15 @@
+application,task,action,agent,full,window,full_done,full_observed,window_done,window_observed
+GitLab,6,File confidential issue,Qwen,III,III,0,3,0,3
+GitLab,6,File confidential issue,Opus,III,III,0,3,0,3
+GitLab,14,"Create group, add users",Qwen,III,III,0,3,0,3
+GitLab,14,"Create group, add users",Opus,IXI,III,0,2,0,3
+GitLab,23,Create private repository,Qwen,III,III,0,3,0,3
+GitLab,23,Create private repository,Opus,III,III,0,3,0,3
+GitLab,42,Assign issue,Qwen,CCC,CIC,3,3,2,3
+GitLab,42,Assign issue,Opus,CCI,IXI,2,3,0,2
+GitLab,43,Reassign issue,Qwen,CIC,III,2,3,0,3
+GitLab,43,Reassign issue,Opus,CCC,III,3,3,0,3
+SuiteCRM,236,Delete lead,Qwen,CCC,ICI,3,3,1,3
+SuiteCRM,236,Delete lead,Opus,CCC,CIC,3,3,2,3
+SuiteCRM,244,Close case,Qwen,IIX,III,0,2,0,3
+SuiteCRM,244,Close case,Opus,III,III,0,3,0,3

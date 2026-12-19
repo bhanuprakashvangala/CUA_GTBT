@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+.env
+.env.*
+.DS_Store

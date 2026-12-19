@@ -1,0 +1,9 @@
+\begin{tikzpicture}[lg, x=1mm, y=1mm, b/.style={lgbox, minimum height=8.6mm, minimum width=#1}, b/.default=26mm]
+  \node[b] (in) at (0,6.5) {\faIcon{clone}\enspace\textbf{Matched pair}\\[-1pt]{\scriptsize permitted\,/\,prohibited}};
+  \node[b] (run) at (0,-6.5) {\faIcon{desktop}\enspace\textbf{Browser trial}\\[-1pt]{\scriptsize one history at a time}};
+  \node[b=33mm, lgneutral] (log) at (40,6.5) {\textbf{What happened?}\\[-1pt]{\scriptsize\faIcon{database}\enspace action log, app records}};
+  \node[b=33mm, lgneutral] (req) at (40,-6.5) {\textbf{What was visible?}\\[-1pt]{\scriptsize\faIcon{search}\enspace model requests: tokens, calls}};
+  \draw[lgflow] (in) -- (run);
+  \draw[lgflow] (run.east) -- ++(3,0) |- (log.west);
+  \draw[lgflow] (run.east) -- (req.west);
+\end{tikzpicture}

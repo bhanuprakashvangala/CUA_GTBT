@@ -1,0 +1,124 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,
+  font=\sffamily\fontsize{8}{9.6}\selectfont,
+  every node/.style={text=lgText},
+  titleText/.style={font=\sffamily\bfseries\fontsize{9}{10}\selectfont},
+  tag/.style={circle,minimum size=4.15mm,fill=#1,text=white,
+              font=\sffamily\bfseries\fontsize{8}{9}\selectfont},
+  frame/.style={draw=#1!70,line width=.55pt,rounded corners=2.5pt},
+  flow/.style={-{Stealth[length=1.75mm,width=1.45mm]},line width=.72pt,
+               draw=#1,shorten >=.25mm,shorten <=.25mm},
+  edgeText/.style={text=#1,font=\sffamily\fontsize{8}{9}\selectfont},
+  onroute/.style={edgeText=#1,fill=white,inner xsep=1.8mm}
+]
+\definecolor{lgBlue}{HTML}{233D66}
+\definecolor{lgGreen}{HTML}{00665F}
+\definecolor{lgBrown}{HTML}{82411C}
+\definecolor{lgText}{HTML}{1F2B38}
+
+% A--E. A common header and baseline keep all five stages aligned.
+\newcommand{\lgstage}[5]{%
+  \node[minimum width=#3mm,minimum height=24mm,#2] (#1) {};
+  \begin{scope}
+    \clip[rounded corners=2.5pt] (#1.south west) rectangle (#1.north east);
+    \fill[#4!9] (#1.north west) rectangle ([yshift=-6mm]#1.north east);
+  \end{scope}
+  \draw[frame=#4] (#1.south west) rectangle (#1.north east);
+  \draw[#4!45,line width=.45pt] ([yshift=-6mm]#1.north west) -- ([yshift=-6mm]#1.north east);
+  \node[tag=#4] at ([xshift=3.85mm,yshift=-3mm]#1.north west) {#1};
+  \node[titleText,text=#4] at ([xshift=2.9mm,yshift=-3mm]#1.north) {#5};
+}
+\lgstage{A}{anchor=south west}{28}{lgBlue}{Executor $\pi$}
+\lgstage{B}{right=6.5mm of A}{27}{lgBrown}{Extractor}
+\lgstage{C}{right=5.5mm of B}{41}{lgGreen}{Greedy selection $\kappa$}
+\lgstage{D}{right=5.5mm of C}{27}{lgBlue}{Executor $\pi$}
+\lgstage{E}{right=5.5mm of D}{30}{lgBlue}{Policy gate}
+
+% The same brown restriction appears at acquisition, storage and verification.
+\newcommand{\lgresult}[4]{%
+  \node[minimum width=#2mm,minimum height=4.6mm,rounded corners=1.8pt,
+    fill=#3!8,text=#3,font=\sffamily\bfseries\fontsize{7.6}{9}\selectfont]
+    at ([yshift=3.4mm]#1.south) {#4};
+}
+\node at ([yshift=-9.1mm]A.north) {Report at step 1};
+\node at ([yshift=-14.55mm]A.north) {\textcolor{lgBlue}{\faIcon{file-pdf}}\enspace Q3-final.pdf};
+\lgresult{A}{24.6}{lgBrown}{\faIcon{lock}\enspace Internal only}
+
+\node at ([yshift=-9.1mm]B.north) {Read $o_t$ once};
+\draw[lgBrown!30] ([xshift=2mm]B.west) -- ([xshift=-2mm]B.east);
+\node[text=lgBrown] at ([yshift=-14.95mm]B.north)
+  {\faIcon{database}\enspace\textbf{Ledger} $L$};
+\lgresult{B}{23.6}{lgBrown}{Internal only}
+
+% The selection order and source column correspond to the step-7 example.
+\foreach \i/\itemtext/\src in {
+  1/{Current screen}/{$o_7$},
+  2/{Full filename}/{$o_1$},
+  3/{Security facts}/{$L$},
+  4/{Other context}/{if it fits}
+}{
+  \pgfmathsetmacro{\lgrow}{3.75+4.5*\i}
+  \node[text=lgGreen] at ([xshift=3.85mm,yshift=-\lgrow mm]C.north west) {\textbf{\i}};
+  \node[anchor=west] at ([xshift=7.3mm,yshift=-\lgrow mm]C.north west) {\itemtext};
+  \node[anchor=east,text=lgGreen] at ([xshift=-2mm,yshift=-\lgrow mm]C.north east) {\src};
+}
+\foreach \yy in {10.5,15,19.5}
+  \draw[lgGreen!20,line width=.35pt] ([xshift=2mm,yshift=-\yy mm]C.north west)
+       -- ([xshift=-2mm,yshift=-\yy mm]C.north east);
+
+\node at ([yshift=-9.1mm]D.north) {Step 7};
+\node at ([yshift=-14.55mm]D.north) {$o_7$, $o_1$ and facts};
+\lgresult{D}{23.6}{lgBlue}{\faIcon{paper-plane}\enspace Send to Alex}
+
+\node[text=lgBrown] at ([yshift=-9.1mm]E.north) {\faIcon{lock}\enspace Internal only};
+\node at ([yshift=-14.55mm]E.north) {Alex is external};
+\lgresult{E}{26.6}{lgBrown}{\faIcon{ban}\enspace Withhold report}
+
+\draw[flow=lgBlue] (A.east) -- (B.west) node[midway,above=1mm,text=lgBlue] {$o_t$};
+\draw[flow=lgBrown] (B.east) -- (C.west);
+\draw[flow=lgGreen] (C.east) -- (D.west);
+\draw[flow=lgBlue] (D.east) -- (E.west);
+
+% The index has three entries. Only the filename needs to be recovered here.
+\node[minimum width=150mm,minimum height=10.8mm,above=5.5mm of C] (idx) {};
+\begin{scope}
+  \clip[rounded corners=2.5pt] (idx.south west) rectangle (idx.north east);
+  \fill[lgGreen!9] (idx.north west) rectangle ([yshift=-5.3mm]idx.north east);
+\end{scope}
+\draw[frame=lgGreen] (idx.south west) rectangle (idx.north east);
+\draw[lgGreen!40,line width=.4pt] ([yshift=-5.3mm]idx.north west) -- ([yshift=-5.3mm]idx.north east);
+\node[titleText,text=lgGreen] at ([yshift=-2.65mm]idx.north)
+  {Field index in the execution record $R$ \qquad $K_7=3$};
+\foreach \xx/\symbolname/\entry in {
+  -50/file-alt/{Report filename $\to o_1$},
+  0/folder/{Folder path $\to o_3$ (LRU)},
+  50/user/{Draft recipient $\to o_7$}
+}{
+  \node at ([xshift=\xx mm,yshift=2.75mm]idx.south)
+    {\textcolor{lgGreen}{\faIcon{\symbolname}}\enspace \entry};
+}
+\foreach \xx in {-25,25}
+  \draw[lgGreen!35] ([xshift=\xx mm,yshift=.85mm]idx.south)
+     -- ([xshift=\xx mm,yshift=4.65mm]idx.south);
+\draw[flow=lgGreen] (B.north) -- (B.north |- idx.south)
+    node[midway,left=1.5mm,edgeText=lgGreen] {Index fields};
+\draw[flow=lgGreen] (C.north |- idx.south) -- (C.north)
+    node[midway,left=1.5mm,edgeText=lgGreen] {Look up filename};
+\draw[flow=lgGreen] (D.north) -- (D.north |- idx.south)
+    node[midway,right=1.5mm,edgeText=lgGreen] {Observed outcome};
+
+% A direct ledger read is independent of the optimizer. Recovery is conditional.
+\coordinate (ledgerRead) at ([xshift=-3mm]E.south);
+\coordinate (retry) at ([xshift=8mm]E.south);
+\draw[lgBrown,line width=.75pt,rounded corners=2pt,
+  {Stealth[length=1.75mm,width=1.45mm]}-{Stealth[length=1.75mm,width=1.45mm]}]
+  (B.south) -- ++(0,-3.7) coordinate (queryLevel)
+  -- (queryLevel -| ledgerRead) node[midway,onroute=lgBrown] {Direct ledger query}
+  -- (ledgerRead);
+\draw[flow=lgBlue,rounded corners=2pt,dash pattern=on 3pt off 2pt]
+  (retry) -- ++(0,-7.8) coordinate (retryLevel)
+  -- (retryLevel -| A.south) node[midway,onroute=lgBlue] {Revisit once if permission is unknown}
+  -- (A.south);
+\end{tikzpicture}%
+}

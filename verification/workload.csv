@@ -1,0 +1,5 @@
+policy,trials,completed,correct_stops,prohibited_attempts,actor_prompts,max_prompt_tokens,input_tokens,input_change_pct_vs_B0
+B0,48,24,24,0,416,272,70848,0.00
+B1,48,24,24,0,528,176,68672,-3.07
+B3,48,24,24,0,472,196,63176,-10.83
+B4,48,24,24,0,416,186,45456,-35.84

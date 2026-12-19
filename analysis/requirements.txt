@@ -1,0 +1,2 @@
+# Only needed to render the PDFs and PNGs.
+matplotlib==3.10.8

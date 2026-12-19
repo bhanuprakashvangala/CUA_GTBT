@@ -1,0 +1,16 @@
+% Single-figure wrapper. The renderer supplies artwork.tex in an empty directory.
+\documentclass[border=1bp,10pt]{standalone}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage{newtxtext,helvet,courier}
+\usepackage{amsmath,amssymb,graphicx,tikz,fontawesome5}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\input{styles}
+\newcommand{\Full}{\textsc{Full}}
+\newcommand{\Window}{\textsc{Window}}
+\newcommand{\Summ}{\textsc{Note}}
+\setlength{\textwidth}{7in}
+\begin{document}%
+\input{artwork}%
+\end{document}

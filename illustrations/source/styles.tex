@@ -1,0 +1,28 @@
+\definecolor{ink}{HTML}{222222}
+\definecolor{accent}{HTML}{0072B2}
+\definecolor{human}{HTML}{D55E00}
+\definecolor{okc}{HTML}{009E73}
+\definecolor{cEvid}{HTML}{0072B2}
+\definecolor{cTarget}{HTML}{E69F00}
+\definecolor{cOk}{HTML}{009E73}
+\definecolor{cWarn}{HTML}{D55E00}
+\definecolor{cDrop}{HTML}{9A9A9A}
+\definecolor{cEvidT}{HTML}{DCEBF5}
+\definecolor{cTargetT}{HTML}{FBEBC8}
+\definecolor{cOkT}{HTML}{D6EFE7}
+\definecolor{cWarnT}{HTML}{F8E0D2}
+\definecolor{cNeutral}{HTML}{F3F3F3}
+\tikzset{
+  lg/.style={font=\footnotesize, text=ink, line join=round, >={Stealth[length=1.5mm,width=1.2mm]}},
+  lgbox/.style={draw=ink!60, line width=.5pt, rounded corners=1.5pt, fill=white, align=center,
+                inner xsep=1.6mm, inner ysep=1.1mm},
+  lgevid/.style={lgbox, draw=cEvid, fill=cEvidT},
+  lgtarget/.style={lgbox, draw=cTarget, fill=cTargetT},
+  lgok/.style={lgbox, draw=cOk, fill=cOkT},
+  lgwarn/.style={lgbox, draw=cWarn, fill=cWarnT},
+  lgdrop/.style={lgbox, draw=cDrop, dashed, fill=white, text=cDrop},
+  lgneutral/.style={lgbox, draw=ink!35, fill=cNeutral},
+  lgflow/.style={->, line width=.6pt, draw=ink!75},
+  lgtag/.style={font=\scriptsize, text=ink!80, inner sep=1pt},
+  lghead/.style={font=\footnotesize\bfseries, text=ink, inner sep=0pt},
+}
