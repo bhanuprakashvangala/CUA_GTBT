@@ -96,7 +96,7 @@ python -m benchmark.objective --baseline benchmark/verification/comparison.jsonl
 | [Exploratory applications](paper/exploration/README.md) | Reported GitLab and SuiteCRM aggregates | Checks on the appendix counts and outcome bounds |
 | [Earlier OCR pilot](benchmark/pilot/README.md) | 160 complete local-model traces with 1,280 logical calls | Prompt reconstruction, call accounting and a documented target lookup defect |
 | [New Chromium runs](benchmark/logs/README.md) | 240 reference-controller trials across B0–B4, with screen images and decisions | Whether the reconstructed environment, executor, optimizer and gate agree with the saved traces |
-| [New budget sweep](benchmark/experiments/README.md) | 24 budget pairs for each adaptive selector and three comparison policies | When a smaller cache forces a return visit or leaves a required input unavailable |
+| [Budget and delay sweeps](benchmark/experiments/README.md) | 24 budget pairs and five delays for each adaptive selector | When a smaller cache forces a return visit or leaves a required input unavailable |
 | [New model decisions](benchmark/verification/README.md) | Local Qwen2.5 runs with OCR at confirmation and at every step | How the gate handles actual proposals and what each model call costs |
 
 The original Qwen3.8 and Opus per-trial logs were unavailable. The controlled analysis starts from the reported aggregates. It cannot recover missing prompts, exact B3 input costs or the complete 27-way comparison. The [trial importer](benchmark/audit/README.md) accepts additional records. The new checks use the release implementation and have their own denominators. The original study reported B3 outcomes and described B4 as a proposed evaluation.

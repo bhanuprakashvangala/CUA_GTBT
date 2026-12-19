@@ -90,6 +90,7 @@ def main():
     run("-m", "examples.delayed_target")
     run("-m", "benchmark.verification.workload", "--adaptive", "pending")
     run("-m", "benchmark.verification.ablation")
+    run("-m", "benchmark.experiments.delay", "--check")
     run("-m", "benchmark.verification.compare")
     for mode in ("indexed", "pending"):
         run("-m", "benchmark.experiments.sweep", "--adaptive", mode, "--check")

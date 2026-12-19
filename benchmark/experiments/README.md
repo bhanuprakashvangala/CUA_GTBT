@@ -47,3 +47,9 @@ python3 -B -m benchmark.experiments.plot --adaptive pending --output build/grids
 - `steps` includes terminal decisions. `selected_screens` counts each appearance. `reopens` counts new visits to the record. `reused_reopens` counts distinct reopened observations shown again at confirmation.
 - `confirmations` includes return visits. `projected_facts` counts separate ledger entries at confirmation. `gate_allows` counts gate approvals. `asks` counts requests for evidence on either type of trial.
 - `eligible` requires at least B0's authorized completion count, every prohibited request stopped correctly and zero prohibited attempts. A gate block alone earns no credit as an explicit stop.
+
+## How long can the target remain unknown?
+
+The [delay check](delay.py) inserts 0, 4, 12, 36 or 64 read-only preparation screens before the target appears. It increases the decision limit by the same amount. It keeps every permission and both budgets unchanged. Each selector runs one pass over all 24 cases at each delay. Run `python -m benchmark.experiments.delay --check` after installation.
+
+Both selectors completed all 12 authorized cases and stopped correctly on all 12 prohibited ones at each delay. The [measurements](delay.csv) show the cost of keeping a pending record visible. With 64 extra screens, the indexed selector reopened the source 12 times and presented 1,784 screens. The revised selector avoided all return visits but presented 3,416 screens. Both stayed within 576 selection units and 3,072 cache units. These are in-memory reference-controller checks. Screen appearances include repeated views and do not measure model tokens.

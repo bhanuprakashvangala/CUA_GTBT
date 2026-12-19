@@ -30,7 +30,7 @@ The first run sends the report. The second stops. Each output directory contains
 | [permittrace](permittrace/) | Workflows, actor interface, browser renderer and runner |
 | [verification](verification/) | Local model traces, tokenizer measurements, prompt ablation and replay |
 | [logs](logs/) | Chromium screenshots and reference-controller trials |
-| [experiments](experiments/) | Budget and cache sensitivity |
+| [experiments](experiments/) | Budget, cache and disclosure-delay sensitivity |
 | [pilot](pilot/) | Earlier local study with a separate protocol |
 | [audit](audit/) | Import checks and anonymous archive builder |
 
