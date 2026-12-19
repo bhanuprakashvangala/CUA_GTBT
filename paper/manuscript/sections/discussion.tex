@@ -1,0 +1,9 @@
+\section{Discussion}
+\label{sec:discussion}
+
+Research on context compression examines which policies and facts an agent retains when it shortens its history~\citep{santos2026ghost,trukhina2026compress}. For a CUA, the next step depends on why a fact is missing. In Figure~\ref{fig:scenarios}, an agent that has the permission list still needs to open the ticket to learn the recipient. An agent that knows the recipient but has discarded the list needs to reopen the record. Tracking where a fact came from can help the agent choose between these steps.
+
+A record can guide navigation even before the agent knows which entry to check. Removing it can change whether the agent reaches the point where the gate runs. Future studies could vary the delay before disclosure independently of the cost of reopening the record. Logging proposals, intercepted actions and explicit refusals separately would show where a task ended.
+
+\paragraph{Limitations.}
+We revised the selector on the same three workflows that exposed the failure. Its effect on new tasks and screenshot agents remains untested. Some agents stopped before any screen was removed (Appendix~\ref{sec:notes}). The gate also depends on accurate, current evidence and can miss a restriction the extractor never observes.

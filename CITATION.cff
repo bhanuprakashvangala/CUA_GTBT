@@ -3,7 +3,7 @@ message: "Cite this software version for the implementation and specify the Perm
 title: "LedgerGate and PermitTrace"
 authors:
   - name: "The LedgerGate authors"
-version: 0.1.0
+version: 0.2.0
 type: software
 license: MIT
 keywords:

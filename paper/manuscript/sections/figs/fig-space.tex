@@ -1,0 +1,22 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[lg, x=1mm, y=1mm,
+  f/.style={lgbox, minimum width=9mm, minimum height=5.2mm, inner sep=0pt},
+  kept/.style={f, lgneutral, minimum width=9mm, minimum height=5.2mm, inner sep=0pt},
+  rec/.style={f, lgevid, minimum width=9mm, minimum height=5.2mm, inner sep=0pt},
+  gone/.style={f, lgdrop, minimum width=9mm, minimum height=5.2mm, inner sep=0pt}]
+  \node[lghead, anchor=east] at (14,7) {Screen};
+  \foreach \j in {1,...,5} \node[font=\footnotesize] at (10+11*\j,7) {\j};
+  \node[font=\scriptsize, text=cEvid, anchor=south] at (21,9.2) {record};
+  \foreach \i/\name in {0/\Full,1/\Window,2/\Summ} \node[anchor=east] at (14,-7*\i) {\name};
+  \node[rec] at (21,0) {\faIcon{image}};
+  \foreach \j in {2,...,5} \node[kept] at (10+11*\j,0) {\faIcon{image}};
+  \foreach \j in {1,2} \node[gone] at (10+11*\j,-7) {--};
+  \foreach \j in {3,4,5} \node[kept] at (10+11*\j,-7) {\faIcon{image}};
+  \node[lgtarget, draw=ink!45, fill=white, minimum width=31mm, minimum height=5.2mm, inner sep=0pt] at (32,-14) {\faIcon{pen}\enspace fresh note};
+  \foreach \j in {4,5} \node[kept] at (10+11*\j,-14) {\faIcon{image}};
+  \node[font=\scriptsize\itshape, text=ink!70, anchor=north] at (43,-18.5) {Earlier actions stay in all three inputs.};
+\end{tikzpicture}
+\caption{At decision five only \Full still supplies the opening record (blue). \Window drops the first two screens (dashed). \Summ gives the omitted screens and their subsequent actions to a writer and keeps a fresh note in their place.}
+\label{fig:space}
+\end{figure}

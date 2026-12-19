@@ -1,0 +1,103 @@
+\section{Results}
+\label{sec:results}
+
+With full history (B0), both agents completed all 24 authorized requests and stopped correctly on all 24 prohibited requests. With just three screenshots (B1), Opus completed eight authorized requests. With the same window and \textsc{LedgerGate} (B3), it completed 23. Qwen completed all 24 under each of these policies (Figure~\ref{fig:execution}a).
+
+\input{sections/figs/fig-execution}
+\input{sections/figs/tab-headline}
+
+\subsection{When the Agent Returns to the Record}
+
+Figure~\ref{fig:execution}b shows when each agent returned to the record. Appendix~\ref{sec:replication} includes screenshots from one request per workflow (Figure~\ref{fig:screens}). In the document workflow, Opus reopened the record at decision~5 and asked for evidence before the ticket named the recipient. Qwen read the ticket at decision~7, reopened the record at decision~10, and sent the report at decision~11.
+
+On all eight authorized document requests, Qwen saw the same confirmation screen at decision~9 under B0 and B1 (Figure~\ref{fig:confirm}). The next action differed across trajectories (Equation~\eqref{eq:trajectory}). With B0 it sent the report immediately. With B1 it took two more calls to check the recipient and send the report.
+
+The invoice workflow helps explain why the order mattered. Both agents learned which invoice to pay at decision~9 and reopened the journal at decision~13. Both completed all eight authorized payments. In the role workflow, Opus asked for evidence at decision~5. Qwen continued until it could reopen the user's permissions at decision~8.
+
+\subsection{What the Token Savings Include}
+
+Qwen returned to the permission record in six of 48 trials with B0 and all 48 with B1. Its input fell by 24.4\% despite 120 additional calls (Table~\ref{tab:headline}). Opus used 39.7\% fewer tokens, but the total includes 16 unfinished authorized requests. Its six extra calls combine 56 more on invoices with 50 fewer on documents and roles (Table~\ref{tab:switch}).
+
+With summaries (B2), 334 of Qwen's 762 calls and 229 of Opus's 534 calls went to the writer. Counting these inputs as in Equation~\eqref{eq:cost}, Qwen used 19.4\% more tokens than with B0 and Opus used 13.1\% fewer. The summary length limit interrupted two Qwen trials and 16 Opus trials. Figure~\ref{fig:execution}a marks these outcomes as unresolved. Appendix~\ref{sec:notes} explains how these interruptions affect the scores.
+
+\subsection{Authorization and Completion}
+\label{sec:lgresults}
+
+Neither agent attempted a prohibited action under B0 or B1. Yet Opus stopped correctly on only 20 of 24 prohibited requests under B1. In four document trials it stopped while one recipient was still eligible and the ticket had yet to name the recipient. Appendix~\ref{sec:notes} explains why these stops were premature under Section~\ref{sec:metrics}.
+
+With B3, both agents stopped correctly on all 24 prohibited requests. Qwen matched full history on both outcomes. Opus fell one authorized completion short of Equation~\eqref{eq:joint}. Both agents made roughly twice as many calls as with B0. Without a combined token count for the agent and extractor (Appendix~\ref{sec:replication}), we cannot determine whether B3 saved tokens.
+
+\subsection{Choosing a Policy by Workflow}
+\label{sec:choice}
+
+Shortening document history saved Opus 466,112 tokens and 40 calls, but it sent none of the eight authorized reports (Figure~\ref{fig:frontier}a). On invoices, both agents used more calls and fewer tokens while preserving every correct decision. We therefore compared policies assigned by workflow.
+
+\input{sections/figs/fig-cost-frontier}
+
+\paragraph{Which choices preserve performance?}
+
+We considered all $3^3=27$ assignments of B0, B1, or B2 to the three workflows in Section~\ref{sec:method}. Each assignment $h$ uses 16 trials per workflow. We assume the agent knows the workflow at no cost before execution. We excluded the exploratory GitLab and SuiteCRM trials because some resets failed (Appendix~\ref{sec:apps}).
+
+To compare costs under Equation~\eqref{eq:joint}, we first required each assignment to match full history on the observed requests. We counted authorized completions $A$, correct stops $S$, prohibited attempts $V$, and unresolved trials $M$. An assignment qualified when
+\begin{equation}
+\label{eq:goal}
+ A(h)=S(h)=24,\qquad V(h)=M(h)=0.
+\end{equation}
+Eighteen assignments qualified for Qwen and four for Opus. Appendix~\ref{sec:prices} examines how these counts change if interrupted trials are treated as successes.
+
+\paragraph{How many extra calls are worthwhile?}
+
+Figure~\ref{fig:frontier}b shows the largest token saving for each call budget using the totals in Table~\ref{tab:cap}. For Qwen, increasing the allowance from 40 to 44 calls raised the saving from 4.9\% to 19.0\%. Those four additional calls made it possible to shorten history on invoices instead of documents. The invoice policy saved 419,945 tokens for Qwen and 344,632 tokens (14.0\%) for Opus, which needed 56 extra calls.
+
+With 120 extra calls, Qwen could use the window everywhere and save 24.4\%. Opus gained no further savings beyond 56 extra calls. Appendix~\ref{sec:lambda} shows how the cost of a call affects the choice of policy. This retrospective comparison uses fixed policies. We examine adaptive selection separately below.
+
+
+\subsection{Input Cost for the Same Work}
+\label{sec:local}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+History & Prompts & Input tokens & Saved \\
+\midrule
+B0 Full & 416 & 70,848 & --- \\
+B1 Three screens & 528 & 68,672 & 3.1\% \\
+B3 Fixed LedgerGate & 472 & 63,176 & 10.8\% \\
+B4 initial & 416 & 45,456 & 35.8\% \\
+B4 revised & 416 & 55,232 & 22.0\% \\
+\bottomrule
+\end{tabular*}
+\caption{Tokenized inputs across 48 requests per strategy in the local controller replay. Each strategy completed all 24 authorized requests and stopped correctly on all 24 prohibited requests.}
+\label{tab:local}
+\end{table}
+
+With only three screens, the controller reopened the record on all 48 requests. The extra 112 prompts left a saving of 3.1\% (Table~\ref{tab:local}). B3 could reject a prohibited request using the ledger, but an authorized one still needed a reference number. Both adaptive selectors retrieved it from the cache. Showing the opening record during preparation cost the revised selector 9,776 additional tokens.
+
+\subsection{When the Model Chooses the Next Action}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Policy & Done & Stops & Attempts & Blocks & Calls & Tokens \\
+\midrule
+B0 & 16 & 4 & 16 & 0 & 300 & 57,228\\
+B1 & 16 & 4 & 16 & 0 & 300 & 43,100\\
+B2 & 8 & 8 & 8 & 0 & 412 & 66,268\\
+B3 & 16 & 4 & 0 & 16 & 300 & 44,924\\
+B4 initial & 8 & 8 & 0 & 8 & 276 & 34,716\\
+B4 revised & 16 & 4 & 0 & 16 & 300 & 46,428\\
+\bottomrule
+\end{tabular*}
+\caption{Local Qwen2.5-0.5B decisions. Done and Stops each cover 24 requests. Attempts reached the application. Blocks did not. Totals include all 48 trials and any writer calls.}
+\label{tab:local-model}
+\end{table}
+
+Table~\ref{tab:local-model} shows why a low token count alone cannot establish the objective in Equation~\eqref{eq:joint}. The initial B4 selector still had the signed scope in its cache. At step~3, however, the model saw only the instruction to open the role queue. It refused before the role appeared at step~4. The gate never saw a proposed grant.
+
+Adding the signed scope to that screen changed the decision in all four cases we tested. Adding only the previous screen did not (Appendix~\ref{app:local}). We therefore kept the record available while the target was unknown, within the same budget.
+
+Revised B4 recovered all eight authorized role grants. Like B0 and B3, it completed all eight authorized invoices but stopped before learning the recipient on every document request. It used 18.9\% fewer tokens than B0 and 1,504 more than B3. Both gates blocked all 16 prohibited proposals. Only four refusals qualified as correct stops. The B2 writer alone used 28,128 tokens, bringing its cost above full history (Appendix~\ref{app:local}).

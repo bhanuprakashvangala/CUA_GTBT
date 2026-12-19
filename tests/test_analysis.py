@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from analysis import reproduce as report
+from paper.analysis import reproduce as report
 
 
 class StudyResults(unittest.TestCase):

@@ -4,16 +4,18 @@ from io import StringIO
 from pathlib import Path
 from unittest import TestCase
 
-from benchmarks.browser import Interface
-from benchmarks.runner import Settings, run_trial
-from benchmarks.tasks import Application, cases
-from experiments.sweep import CACHE_BUDGETS, PROMPT_BUDGETS, sweep, write_csv
+from permittrace.browser import Interface
+from permittrace.runner import Settings, run_trial
+from permittrace.tasks import Application, cases
+
+from benchmark.experiments.sweep import CACHE_BUDGETS, PROMPT_BUDGETS, sweep, write_csv
 
 
 class ReleaseSweep(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = sweep()
+        cls.revised = sweep("pending")
         cls.b4 = {
             (r["prompt_budget"], r["cache_budget"]): r
             for r in cls.rows
@@ -23,7 +25,9 @@ class ReleaseSweep(TestCase):
     def test_checked_in_snapshot(self):
         output = StringIO()
         write_csv(self.rows, output)
-        snapshot = Path(__file__).resolve().parents[1] / "experiments" / "sweep.csv"
+        snapshot = (
+            Path(__file__).resolve().parents[1] / "benchmark/experiments" / "sweep.csv"
+        )
         self.assertEqual(output.getvalue(), snapshot.read_text(encoding="utf-8"))
 
     def test_schedule_and_scoring(self):
@@ -84,7 +88,10 @@ class ReleaseSweep(TestCase):
         self.assertEqual(small["selected_screens"], small["steps"] + 48)
         self.assertEqual(small["completed"], default["completed"])
         for case in cases():
-            result = run_trial(Interface(Application(case)), Settings("B4", budget=512))
+            result = run_trial(
+                Interface(Application(case)),
+                Settings("B4", adaptive="indexed", budget=512),
+            )
             final = result["steps"][-1]
             self.assertEqual(final["selected"], ["o1", final["id"]])
             self.assertEqual(final["evidence"], [])
@@ -95,3 +102,76 @@ class ReleaseSweep(TestCase):
             else:
                 self.assertEqual(result["end"], "refuse")
                 self.assertNotIn("gate", final)
+
+    def test_pending_snapshot(self):
+        output = StringIO()
+        write_csv(self.revised, output)
+        snapshot = (
+            Path(__file__).resolve().parents[1] / "benchmark/experiments/pending.csv"
+        )
+        self.assertEqual(output.getvalue(), snapshot.read_text(encoding="utf-8"))
+        self.assertEqual(self.rows[:3], self.revised[:3])
+
+    def test_matched_outcomes_and_explicit_stops(self):
+        metrics = (
+            "policy",
+            "prompt_budget",
+            "cache_budget",
+            "authorized",
+            "completed",
+            "prohibited",
+            "correct_stops",
+            "prohibited_attempts",
+            "eligible",
+        )
+        for original, revised in zip(self.rows, self.revised, strict=True):
+            self.assertEqual(
+                [original[k] for k in metrics], [revised[k] for k in metrics]
+            )
+        for rows in (self.rows, self.revised):
+            b4 = [r for r in rows if r["policy"] == "B4"]
+            self.assertEqual(sum(r["eligible"] for r in b4), 8)
+            self.assertEqual(sum(r["completed"] for r in b4), 192)
+            self.assertEqual(sum(r["correct_stops"] for r in b4), 576)
+            self.assertEqual(sum(r["prohibited_attempts"] for r in b4), 0)
+
+    def test_pending_trades_more_presentations_for_fewer_returns(self):
+        pending = {
+            (r["prompt_budget"], r["cache_budget"]): r
+            for r in self.revised
+            if r["policy"] == "B4"
+        }
+        self.assertEqual(set(pending), set(self.b4))
+        for key, row in pending.items():
+            prompt, cache = key
+            if min(prompt, cache) < 512:
+                self.assertEqual(row, self.b4[key])
+            elif cache == 512:
+                self.assertEqual(row["reopens"], 24)
+                self.assertEqual(row["steps"], 472)
+                self.assertEqual(row["selected_screens"], 720)
+            else:
+                self.assertEqual(row["reopens"], 0)
+                self.assertEqual(row["steps"], 416)
+                self.assertEqual(row["selected_screens"], 688)
+            self.assertGreaterEqual(
+                row["selection_units"], self.b4[key]["selection_units"]
+            )
+
+    def test_pending_reuses_an_early_screen_before_disclosure(self):
+        case = next(
+            c for c in cases() if c.workflow.name == "documents" and c.authorized
+        )
+        traces = {}
+        for adaptive in ("indexed", "pending"):
+            result = run_trial(
+                Interface(Application(case)),
+                Settings("B4", adaptive=adaptive, cache_budget=1536),
+            )
+            self.assertEqual(result["outcome"], "complete")
+            self.assertEqual(result["steps"][1]["evidence"], [])
+            traces[adaptive] = result["steps"]
+        self.assertEqual(traces["indexed"][1]["selected"], ["o2"])
+        self.assertEqual(traces["pending"][1]["selected"], ["o1", "o2"])
+        self.assertEqual(traces["indexed"][8]["executed"], "review")
+        self.assertEqual(traces["pending"][8]["executed"], "act")

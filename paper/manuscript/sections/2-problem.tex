@@ -1,0 +1,137 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+At each step $t$, a CUA gathers information about the current state of an application through its GUI. We refer to this information as an \emph{observation} $o_t$. Based on this observation and its previous interactions, the agent selects an \emph{action} $a_t$, such as clicking a button or opening a document. Each action may change the application state and influence subsequent observations. This sequence of interactions over $H$ steps forms an \emph{execution trajectory} $\xi$, represented as
+\begin{equation}
+\label{eq:trajectory}
+    \xi = (o_1,a_1) \rightarrow (o_2,a_2)
+    \rightarrow \cdots \rightarrow (o_H,a_H).
+\end{equation}
+
+As illustrated in Figure~\ref{fig:techniques}, a CUA uses observation techniques $\mathcal{O}$ to gather information from its environment and context management techniques $\mathcal{C}$ to determine what information to process and retain.
+
+\input{sections/figs/fig-techniques}
+
+\subsection{Execution Space}
+\label{sec:execution}
+
+A CUA can accomplish the same task through multiple execution trajectories. Let $\mathcal{O}=\{O_1,O_2,\ldots,O_n\}$ denote the set of $n$ available observation techniques. At each step, the agent may use these techniques individually or in combination, yielding up to $2^n-1$ nonempty combinations.
+
+Let $\mathcal{A}$ denote the set of $m$ possible actions and $\mathcal{D}_H$ the set of possible sequences of observation choices and actions over $H$ steps. The size of the execution space is bounded by
+\begin{equation}
+\label{eq:space}
+    |\mathcal{D}_H|
+    \leq \left[(2^n-1)m\right]^H.
+\end{equation}
+
+For example, three observation techniques and five available actions yield up to 35 choices per step. Over just seven steps, the upper bound reaches $35^7$, exceeding 64 billion possible sequences. This exponential growth makes exhaustive exploration impractical for long-horizon tasks.
+
+\subsection{Context Space}
+\label{sec:context}
+
+Even along a fixed execution trajectory, the agent must decide what information to process and retain. By the final step of a task involving $H$ steps, the agent has encountered $H-1$ previous observations. If each observation can either be retained or discarded, the number of possible selections is
+\begin{equation}
+\label{eq:context_space}
+    2^{H-1}.
+\end{equation}
+
+For seven steps, there are 64 selections. The agent has more choices if it can select page elements~\citep{deng2023mind2web}, retain image regions, or summarize earlier observations~\citep{zeng2026mementogui}.
+
+Let $\mathcal{C}=\{C_1,C_2,\ldots,C_k\}$ denote the set of $k$ available context management techniques. To reduce token consumption, the agent may apply these techniques individually or in combination, yielding up to $2^k$ choices per step, including retaining the unmodified context.
+
+\subsection{Security Constraints}
+\label{sec:security}
+
+Both execution and context optimization decisions can introduce security risks. For instance, ROI cropping ($C_1$) may exclude a confidentiality restriction from a screenshot ($O_1$). Even if captured through OCR ($O_2$), subsequent context compaction ($C_3$) may discard it.
+
+When policies overlap, we account for the order of updates and the priority of each rule.
+
+Let $\mathcal{P}=\{P_1,P_2,\ldots,P_r\}$ denote the set of security policies and $\mathcal{P}_t(a_t)$ those applicable to action $a_t$ at step $t$ after resolving their order and priority. An action is authorized when all applicable policies are satisfied.
+\begin{equation}
+\label{eq:permit}
+    \mathrm{Auth}_t(a_t)=
+    \prod_{P_i\in\mathcal{P}_t(a_t)}
+    P_i(a_t,\theta_t),
+\end{equation}
+where $\theta_t$ is the current security state. Each policy returns $1$ if satisfied and $0$ otherwise. Appendix~\ref{app:authorization} explains when the available evidence suffices to verify Equation~\eqref{eq:permit}.
+
+\subsection{Execution and Context Optimization}
+\label{sec:joint}
+
+At each step, the agent must decide how to observe the GUI and which action to perform without knowing the complete execution trajectory in advance. We refer to this as the \emph{execution problem}.
+
+Along each trajectory, the agent must also determine what information to process, retain, or discard to minimize cumulative token consumption while preserving security-relevant information. We refer to this as the \emph{optimization problem}.
+
+These two problems are interdependent. In Equation~\eqref{eq:trajectory}, the action $a_t$ depends on both the current observation $o_t$ and the information retained from previous steps. Discarding information contained in $o_1$ may require the agent to revisit an earlier screen, introducing additional observations and actions. Consequently, an optimization decision can change the execution trajectory and its overall cost.
+
+Combining the $n$ observation techniques, $m$ possible actions, and $k$ context management techniques, the joint decision space is bounded by
+\begin{equation}
+\label{eq:joint_space}
+    |\mathcal{J}_H|
+    \leq \left[(2^n-1)m\,2^k\right]^H.
+\end{equation}
+
+Extending the example in subsection~\ref{sec:execution} to include three context management techniques increases the number of possible choices from 35 to 280 per step.
+
+\textbf{Token consumption.}
+With full history, each model call processes all observations encountered so far. Assuming one call per step and $b$ tokens per observation, the cumulative observation cost is
+\begin{equation}
+\label{eq:full_cost}
+    J_{\mathrm{full}}^{\mathrm{obs}}
+    = b(1+2+\cdots+H)
+    = \frac{bH(H+1)}{2}.
+\end{equation}
+
+This cost grows quadratically with $H$. Let $\tau_t$ count all input tokens at step~$t$, including extraction, retrieval, and verification (Appendix~\ref{app:tokens}). The total is
+\begin{equation}
+\label{eq:cost}
+    J=\sum_{t=1}^{H}\tau_t.
+\end{equation}
+
+\textbf{Joint objective.}
+Let $\pi$ denote the execution strategy and $\kappa$ the context management strategy. Our objective is to minimize cumulative input-token consumption while satisfying all applicable security policies and maintaining authorized task completion.
+\begin{equation}
+\label{eq:joint}
+\begin{aligned}
+    \min_{\pi,\kappa}\quad
+    & \mathbb{E}_{\pi,\kappa}[J]\\
+    \text{subject to}\quad
+    & \mathrm{Auth}_t(a_t)=1,\quad \forall t,\\
+    & \mathrm{Done}(\pi,\kappa)
+    \geq \mathrm{Done}_{\mathrm{full}}.
+\end{aligned}
+\end{equation}
+
+The first constraint requires every action to satisfy Equation~\eqref{eq:permit}. The second requires the completion rate of authorized tasks to be at least that achieved with full history. Both constraints must be satisfied regardless of the token savings.
+
+\subsection{Computational Challenges}
+\label{sec:hardness}
+
+The decision space can grow exponentially with the execution horizon (Equation~\eqref{eq:joint_space}). Even for a known trajectory, choosing what to retain remains difficult. Appendix~\ref{app:limits} gives the proofs of the following three propositions.
+
+\begin{proposition}[Loss of security-relevant information]
+\label{prop:gap}
+Suppose an authorized request and a prohibited request become indistinguishable after context reduction. If the missing information cannot be recovered, an agent that guarantees zero security violations must withhold the action in both cases.
+\end{proposition}
+
+Thus, losing security-relevant information can prevent an agent from completing authorized tasks even when no security violation occurs.
+
+\begin{proposition}[Unknown future targets]
+\label{prop:blind}
+Suppose an agent observes permission records for $N$ possible recipients but retains only a fixed subset of $B<N$ records before learning the intended recipient. Each permission must be verified independently. Discarded permissions cannot be inferred or recovered. If the authorized target is uniform given the retained subset, the completion rate of a security-compliant agent satisfies
+\begin{equation}
+\label{eq:retention_bound}
+    \mathrm{Done}\leq\frac{B}{N}.
+\end{equation}
+\end{proposition}
+
+For example, retaining permissions for only three of ten possible recipients limits authorized task completion to at most 30\% under these assumptions.
+
+\begin{proposition}[Offline observation selection]
+\label{prop:np}
+Even when the entire execution trajectory is known in advance, selecting a subset of observations that maximizes the total weight of distinct security-relevant facts retained within a fixed token budget is NP-hard.
+\end{proposition}
+
+The proof reduces 0--1 knapsack~\citep{garey1979computers} to observation selection. When observations share facts, the problem is an instance of budgeted maximum coverage~\citep{khuller1999budgeted}.
+
+These results motivate the design of \textsc{LedgerGate} (Section~\ref{sec:design}), which preserves security facts independently of the observations that contain them.

@@ -10,7 +10,7 @@ Use the same adapter for the actor and summary writer. Constructing it is offlin
 | `bedrock` | Install a current `boto3` with Converse support. Configure the AWS SDK region and credentials and use an accessible Opus model or inference profile ID. |
 
 ```python
-from benchmarks.models import make_model
+from permittrace.models import make_model
 
 model = make_model(provider, model_id)
 reply = model.complete(prompt, images, max_tokens=512)
@@ -22,7 +22,7 @@ Run the offline checks from the repository root with `python3 -m unittest discov
 
 ## Optional screenshot coordinates
 
-The reconstructed runner uses named controls by default. For fresh runs with a live `compatible` or `bedrock` provider and `--mode dom` or `--mode ocr`, add one option to your `python -m benchmarks` command.
+The reconstructed runner uses named controls by default. For fresh runs with a live `compatible` or `bedrock` provider and `--mode dom` or `--mode ocr`, add one option to your `python -m permittrace` command.
 
 | Option | Example model | Coordinate range |
 | --- | --- | --- |
@@ -38,9 +38,9 @@ Run `python -m unittest tests.test_coordinates` offline. To exercise real mouse 
 Set the deployment name in a local environment variable. Either example sends synthetic screenshots to the provider you configure. The output directory must be new.
 
 ```sh
-python -m benchmarks --mode ocr --provider compatible --coordinates normalized \
+python -m permittrace --mode ocr --provider compatible --coordinates normalized \
   --model-id "$QWEN_MODEL" --label Qwen --policies B4 --max-trials 1 --output build/qwen-check
-python -m benchmarks --mode ocr --provider bedrock --coordinates pixels \
+python -m permittrace --mode ocr --provider bedrock --coordinates pixels \
   --model-id "$OPUS_MODEL" --label Opus --policies B4 --max-trials 1 --output build/opus-check
 ```
 

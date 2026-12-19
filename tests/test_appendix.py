@@ -3,8 +3,8 @@
 from fractions import Fraction
 from unittest import TestCase
 
-from analysis import appendix
-from analysis.reproduce import AGENTS, load_results
+from paper.analysis import appendix
+from paper.analysis.reproduce import AGENTS, load_results
 
 
 class AppendixChecks(TestCase):

@@ -1,0 +1,91 @@
+\documentclass[letterpaper,10pt,twocolumn]{article}
+\usepackage[letterpaper,left=.75in,right=.75in,top=.75in,bottom=.8in,columnsep=.375in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,helvet,courier}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,xspace,xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm,algorithmic}
+\usepackage{tikz,fontawesome5}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage{titlesec,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xurl}
+\definecolor{linkblue}{HTML}{164C75}
+\definecolor{citeteal}{HTML}{00665F}
+\usepackage[unicode,colorlinks=true,linkcolor=linkblue,citecolor=citeteal,
+  urlcolor=linkblue,bookmarksnumbered=true,bookmarksopen=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\urlstyle{same}
+
+\newcommand{\PaperTitle}{The Cost of Forgetting: Joint Execution and Context Optimization for Secure Computer-Using Agents}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\Benchmark}{\textsc{PermitTrace}\xspace}
+\title{\PaperTitle}
+\date{}
+\linespread{0.955}
+\frenchspacing
+\raggedbottom
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\bibsep}{4pt plus 1pt}
+\setlength{\bibhang}{1em}
+\setlength{\textfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\dbltextfloatsep}{11pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.65}
+\renewcommand{\dblfloatpagefraction}{.65}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{5pt plus 1pt minus 1pt}{.45em}
+\newcommand{\Full}{\textsc{Full}\xspace}
+\newcommand{\Window}{\textsc{Window}\xspace}
+\newcommand{\Summ}{\textsc{Note}\xspace}
+\newtheorem{proposition}{Proposition}
+\input{numbers}
+\input{sections/figs/dao}
+
+\begin{document}
+\twocolumn[{
+\centering
+\begin{minipage}{\textwidth}
+\centering
+{\fontsize{18}{21}\selectfont\bfseries\PaperTitle\par}
+\medskip
+{\normalsize Anonymous authors\par}
+\end{minipage}\par
+\bigskip
+\begin{minipage}{.93\textwidth}
+\small\noindent\textbf{Abstract.}\enspace\input{sections/abstract}
+\end{minipage}\par
+\bigskip
+}]
+\input{sections/1-introduction}
+\input{sections/2-problem}
+\input{sections/3-design}
+\input{sections/4-method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/related}
+\input{sections/conclusion}
+\FloatBarrier
+\begingroup
+\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\endgroup
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}

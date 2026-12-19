@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -10,7 +11,10 @@ from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LOGS = ROOT / "logs"
+LOGS = ROOT / "benchmark/logs"
+os.environ["PYTHONPATH"] = os.pathsep.join(
+    [str(ROOT / "src"), str(ROOT / "benchmark"), os.getenv("PYTHONPATH", "")]
+)
 
 
 def run(*args):
@@ -72,7 +76,7 @@ def main():
     p.add_argument(
         "--figures",
         action="store_true",
-        help="Regenerate both result plots using Matplotlib",
+        help="Regenerate result and budget plots using Matplotlib",
     )
     p.add_argument(
         "--browser",
@@ -83,14 +87,20 @@ def main():
     args = p.parse_args()
     run("-m", "unittest", "discover", "-s", "tests", "-q")
     run("-m", "examples.report")
-    run("-m", "theory.check")
-    run("-m", "pilot.audit")
-    run("-m", "analysis.appendix")
-    run("-m", "exploration.check")
-    run("-m", "verification.workload")
-    run("-m", "verification.decisions")
-    run("-m", "verification.interactive")
-    run("-m", "verification.interactive", "--phased")
+    run("-m", "examples.delayed_target")
+    run("-m", "benchmark.verification.workload", "--adaptive", "pending")
+    run("-m", "benchmark.verification.ablation")
+    run("-m", "benchmark.verification.compare")
+    for mode in ("indexed", "pending"):
+        run("-m", "benchmark.experiments.sweep", "--adaptive", mode, "--check")
+    run("-m", "paper.theory.check")
+    run("-m", "benchmark.pilot.audit")
+    run("-m", "paper.analysis.appendix")
+    run("-m", "paper.exploration.check")
+    run("-m", "benchmark.verification.workload")
+    run("-m", "benchmark.verification.decisions")
+    run("-m", "benchmark.verification.interactive")
+    run("-m", "benchmark.verification.interactive", "--phased")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         if args.output:
@@ -99,16 +109,39 @@ def main():
         reports = out / "results"
         run(
             "-m",
-            "analysis.reproduce",
+            "paper.analysis.reproduce",
             "--output",
             str(reports),
             *([] if args.figures else ["--tables-only"]),
         )
         for name in ["assignments.csv", "table-1.csv", "table-1.tex", "frontier.csv"]:
-            identical(ROOT / "figures" / name, reports / name)
+            identical(ROOT / "paper/figures" / name, reports / name)
         if args.figures:
-            run("-m", "experiments.plot", "--output", str(reports))
-            for name in ["fig-execution", "fig-cost-frontier", "budgets"]:
+            run("-m", "benchmark.experiments.plot", "--output", str(reports))
+            run(
+                "-m",
+                "benchmark.experiments.plot",
+                "--adaptive",
+                "pending",
+                "--output",
+                str(reports),
+            )
+            run(
+                "-m",
+                "paper.figures.plot_comparison",
+                "--input",
+                "benchmark/verification/comparison.jsonl",
+                "--output",
+                str(reports),
+                "--require-complete",
+            )
+            for name in [
+                "fig-execution",
+                "fig-cost-frontier",
+                "budgets",
+                "budgets-pending",
+                "fig-comparison",
+            ]:
                 for ext in [".pdf", ".png"]:
                     path = reports / (name + ext)
                     if not path.is_file() or path.stat().st_size < 1000:
@@ -117,7 +150,11 @@ def main():
                         path.read_bytes()
                         == (
                             ROOT
-                            / ("experiments" if name == "budgets" else "figures")
+                            / (
+                                "benchmark/experiments"
+                                if name.startswith("budgets")
+                                else "paper/figures"
+                            )
                             / path.name
                         ).read_bytes()
                     )
@@ -130,7 +167,7 @@ def main():
         fresh = out / "run"
         run(
             "-m",
-            "benchmarks",
+            "permittrace",
             "--mode",
             "dom" if args.browser else "memory",
             "--output",

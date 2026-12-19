@@ -6,7 +6,7 @@ import sys
 import unittest
 from unittest.mock import Mock, patch
 
-from benchmarks import models
+from permittrace import models
 
 PNG = b"\x89PNG\r\n\x1a\nimage-one"
 JPEG = b"\xff\xd8\xffimage-two"
@@ -27,7 +27,7 @@ class AdapterTests(unittest.TestCase):
         self.bedrock = models.make_model("bedrock", "runtime-model")
 
     def mock(self, name, **options):
-        target = patch("benchmarks.models." + name, **options)
+        target = patch("permittrace.models." + name, **options)
         self.addCleanup(target.stop)
         return target.start()
 

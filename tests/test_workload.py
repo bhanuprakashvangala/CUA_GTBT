@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from unittest.mock import patch
 
-from verification import workload
+from benchmark.verification import workload
 
 
 class ReferenceWorkload(unittest.TestCase):

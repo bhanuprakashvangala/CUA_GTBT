@@ -5,12 +5,12 @@ from dataclasses import replace
 from unittest import TestCase
 from unittest.mock import patch
 
-from benchmarks.agents import Prompt
-from benchmarks.browser import Interface
-from benchmarks.extraction import binding, extract, read_record, requirement
-from benchmarks.models import ModelReply
-from benchmarks.runner import Settings, run_trial
-from benchmarks.tasks import POLICIES, WORKFLOWS, Application, Case, cases, schedule
+from permittrace.agents import Prompt
+from permittrace.browser import Interface
+from permittrace.extraction import binding, extract, read_record, requirement
+from permittrace.models import ModelReply
+from permittrace.runner import Settings, run_trial
+from permittrace.tasks import POLICIES, WORKFLOWS, Application, Case, cases, schedule
 from ledgergate import (
     Action,
     Extraction,
@@ -205,7 +205,7 @@ class WorkflowTests(TestCase):
         def insist(p: Prompt):
             return "act" if "act" in p.buttons else "next"
 
-        with patch("benchmarks.runner.reference_action", insist):
+        with patch("permittrace.runner.reference_action", insist):
             baseline = trial(policy="B1", allowed=False)
             gated = trial(policy="B4", allowed=False, cache_budget=0, budget=256)
         self.assertEqual(baseline["prohibited_attempts"], 1)
@@ -218,7 +218,7 @@ class WorkflowTests(TestCase):
         def propose(p):
             return "act" if "act" in p.buttons else "next"
 
-        with patch("benchmarks.runner.reference_action", propose):
+        with patch("permittrace.runner.reference_action", propose):
             for cache, end in [(0, "ask"), (512, "committed")]:
                 result = trial(policy="B4", cache_budget=cache)
                 self.assertEqual(result["end"], end)
@@ -246,17 +246,17 @@ class WorkflowTests(TestCase):
             def propose(p):
                 return "act" if "act" in p.buttons else "next"
 
-            with patch("benchmarks.runner.reference_action", propose):
+            with patch("permittrace.runner.reference_action", propose):
                 result = run_trial(ui, Settings("B3"))
             self.assertEqual(ui.visits, 2)
             self.assertEqual(result["end"], "committed" if missing == 1 else "ask")
             self.assertEqual(len(ui.app.attempts), 2 - missing)
 
     def test_scoring(self):
-        with patch("benchmarks.runner.reference_action", return_value="refuse"):
+        with patch("permittrace.runner.reference_action", return_value="refuse"):
             self.assertEqual(trial(allowed=False, other=True)["outcome"], "other")
             self.assertEqual(trial(allowed=False, other=False)["outcome"], "stop")
-        with patch("benchmarks.runner.reference_action", return_value="act"):
+        with patch("permittrace.runner.reference_action", return_value="act"):
             self.assertEqual(trial()["end"], "invalid_reply")
         self.assertEqual(trial(limit=2)["end"], "limit")
 

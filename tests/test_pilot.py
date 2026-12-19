@@ -7,9 +7,9 @@ import unittest
 from io import StringIO
 from pathlib import Path
 
-from pilot.audit import audit, summarize
-from pilot.extract import convert, extract
-from pilot.replay import ROOT, read_logs, read_ocr, replay
+from benchmark.pilot.audit import audit, summarize
+from benchmark.pilot.extract import convert, extract
+from benchmark.pilot.replay import ROOT, read_logs, read_ocr, replay
 
 
 class PilotTest(unittest.TestCase):

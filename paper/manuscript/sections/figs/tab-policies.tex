@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{1.2pt}
+\newcommand{\callbar}[1]{%
+\begin{tikzpicture}[x=.44pt,y=1pt,baseline=0pt]
+ \path[use as bounding box] (-47,-1) rectangle (61,7);
+ \draw[ink!50,line width=.4pt] (0,-1) -- (0,7);
+ \ifnum#1<0
+ \fill[ink!40] (#1,.5) rectangle (0,5.5);
+ \else
+ \fill[ink!85] (0,.5) rectangle (#1,5.5);
+ \fi
+\end{tikzpicture}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{\,}lrr@{}}
+\toprule
+ & & Tokens &\multicolumn{2}{c}{Change in} & & \\
+Agent & Workflow & saved &\multicolumn{2}{c}{model calls} & Done & Stops\\
+\midrule
+Qwen & Documents &108,630&$+40$&\callbar{40}&8&8\\
+     & Invoices &419,945&$+44$&\callbar{44}&8&8\\
+     & Roles &9,363&$+36$&\callbar{36}&8&8\\
+\addlinespace
+Opus & Documents &466,112&$-40$&\callbar{-40}&0&4\\
+     & Invoices &344,632&$+56$&\callbar{56}&8&8\\
+     & Roles &170,416&$-10$&\callbar{-10}&0&8\\
+\bottomrule
+\end{tabular*}
+\caption{Switching one workflow from \Full to \Window. Each row gives the change in resources over 16 trials and the resulting counts of completions and correct stops, each out of eight. Bars extend left for fewer calls and right for more. With \Full every row has eight completions and eight correct stops.}
+\label{tab:switch}
+\end{table}

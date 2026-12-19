@@ -2,7 +2,7 @@
 
 
 def create():
-    from benchmarks.agents import reference_action
+    from permittrace.agents import reference_action
 
     def decide(view):
         # Replace this call with your own policy. The scorer's labels, application

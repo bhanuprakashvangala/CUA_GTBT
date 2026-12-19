@@ -8,10 +8,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from audit import trials
+from benchmark.audit import trials
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "audit" / "trials-template.csv"
+TEMPLATE = ROOT / "benchmark/audit" / "trials-template.csv"
 
 
 def panel(model="m_1", policy="B2"):
@@ -156,7 +156,7 @@ class ImportTests(TestCase):
                 sys.executable,
                 "-B",
                 "-m",
-                "audit.trials",
+                "benchmark.audit.trials",
                 str(self.path),
                 "--out",
                 str(self.out),

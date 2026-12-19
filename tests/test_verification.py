@@ -5,8 +5,8 @@ import json
 from collections import Counter
 from unittest import TestCase
 
-from verification import decisions, interactive
-from verification.decisions import HERE, observations
+from benchmark.verification import decisions, interactive
+from benchmark.verification.decisions import HERE, observations
 
 
 class ModelTraces(TestCase):

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Agent & History & Pairs & Input tokens & Change & Calls \\
+\midrule
+Qwen & Full & 24 & 2,208,074 & Reference & 403 \\
+     & Window & 24 & 1,670,136 & $-24.4\%$ & 523 \\
+     & Summary & 22 & 2,636,567 & $+19.4\%$ & 762 \\
+\midrule
+Opus & Full & 24 & 2,468,728 & Reference & 354 \\
+     & Window & 8 & 1,487,568 & $-39.7\%$ & 360 \\
+     & Summary & 11 & 2,144,391 & $-13.1\%$ & 534 \\
+\bottomrule
+\end{tabular*}
+\caption{Baseline costs over 48 trials per row, including summary calls and interrupted trials. A pair counts only if both the authorized completion and the correct stop are confirmed.}
+\label{tab:headline}
+\end{table}

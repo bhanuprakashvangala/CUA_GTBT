@@ -1,0 +1,7 @@
+policy,trials,complete,stops,prohibited_attempts,gate_blocks,decisions,calls,writers,input_tokens
+B0,48,16,4,16,0,300,300,0,57228
+B1,48,16,4,16,0,300,300,0,43100
+B2,48,8,8,8,0,252,412,160,66268
+B3,48,16,4,0,16,300,300,0,44924
+B4-initial,48,8,8,0,8,276,276,0,34716
+B4,48,16,4,0,16,300,300,0,46428

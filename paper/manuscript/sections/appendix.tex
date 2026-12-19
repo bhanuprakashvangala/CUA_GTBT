@@ -1,0 +1,367 @@
+\section{Proofs and Token Accounting}
+\label{sec:proofs}
+
+Section~\ref{sec:problem} distinguishes two ways of losing evidence. A restriction may never enter the observation, or it may disappear when the agent shortens its history. Table~\ref{tab:map} summarizes the response in \textsc{LedgerGate}.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.40\linewidth}p{.55\linewidth}@{}}
+\toprule
+What can go wrong? & Response in Algorithm~\ref{alg:ledgergate} \\
+\midrule
+A crop hides a restriction. & Read the available observation before cropping it. \\
+A record leaves the window. & Keep its permission facts in the ledger $L$. \\
+A later step needs an earlier field. & Look up the field in $R$ and retrieve its source if available. \\
+Permissions change. & Check scope, version, and revocations before acting. \\
+Evidence is missing or inconsistent. & Revisit the source once. Withhold the action if uncertainty remains. \\
+\bottomrule
+\end{tabular*}
+\caption{The gate checks the ledger even if the executor receives only a subset of its entries. A restriction absent from the original observation still requires another source.}
+\label{tab:map}
+\end{table}
+
+\subsection{Limits of Context Reduction}
+\label{app:limits}
+
+\paragraph{Proof of Proposition~\ref{prop:gap}.}
+Consider two requests that differ in whether the proposed action is authorized. At the last opportunity to act, suppose the agent has the same information in both cases and cannot obtain further evidence. Let $q$ be its probability of acting given that information. The probability is the same in both cases, even if the agent randomizes. A guarantee of zero violations requires $q=0$ on the prohibited request. The agent must therefore withhold the authorized action as well. \hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:blind}.}
+Let $S$ contain the records retained before disclosure, with $|S|\le B$. Let $j$ be the target of an authorized request. Conditional on $S$, assume that $j$ is uniform over the $N$ targets. If $j\notin S$, its permission cannot be recovered or inferred from any retained information. The agent cannot distinguish the request from a prohibited one and must withhold the action by Proposition~\ref{prop:gap}. Thus
+\[
+  \Pr(\text{completion}\mid S)
+  \leq \Pr(j\in S\mid S)
+  =\frac{|S|}{N}\leq\frac{B}{N}.
+\]
+Averaging over $S$ gives Equation~\eqref{eq:retention_bound}. Equality is possible if the agent retains exactly $B$ records and completes every authorized request covered by them. The browser workflows allow a return visit, so this bound does not predict their completion rates. \hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:np}.}
+Consider the decision version of 0--1 knapsack with positive integer item costs $c_i$, values $v_i$, capacity $B$, and target value $V$~\citep{garey1979computers}. Construct a fixed trajectory containing one observation per item. Observation $i$ costs $c_i$ tokens and contains one distinct fact of weight $v_i$. Represent costs and weights in binary. A subset covers facts of total weight at least $V$ within budget $B$ exactly when the corresponding items solve the knapsack instance. The construction has polynomial size. Selection is therefore NP-hard even without overlapping facts. Allowing overlap gives budgeted maximum coverage~\citep{khuller1999budgeted}. \hfill$\square$
+
+The proof concerns the best subset on a known trajectory. The greedy rule in Section~\ref{sec:design} makes a local choice using the fields needed now. It gives no guarantee of finding the least expensive future trajectory.
+
+\subsection{Authorization}
+\label{app:authorization}
+
+\paragraph{Conditions for soundness.}
+Assume that every consequential action passes through the gate, including any consequential operation during a return visit. The gate must identify all applicable policies, resolve their priority correctly, and check the same action, resource, and target that the application will execute. Each fact used to grant permission must come from an authoritative source and remain accurate and current through execution. If the policy set itself is uncertain, the gate cannot grant permission.
+
+Under these conditions, a permit means that every policy in $\mathcal{P}_t(a_t)$ holds on the ledger entries used for the check. Those entries agree with the relevant parts of $\theta_t$. Every factor in Equation~\eqref{eq:permit} is therefore one. This argument applies at each action regardless of which entries the optimizer showed the executor.
+
+\paragraph{One additional check.}
+A denial under an applicable rule blocks the action. Otherwise, missing, stale, or conflicting evidence triggers one return visit and a new check. If the evidence remains insufficient, the agent asks for clarification and stops. If the original read and the retry each succeed with probability at least $\rho$ and fail independently, the chance of missing a particular fact twice is at most $(1-\rho)^2$. A repeated extraction error can violate independence. We do not estimate $\rho$ from the browser outcomes.
+
+\subsection{Counting Input Tokens}
+\label{app:tokens}
+
+Assume one executor call per step and $b$ tokens per screenshot. At step $t$, full history sends $t$ screenshots, while a three-screen window sends $\min(t,3)$. Over seven steps this gives
+\[
+\begin{aligned}
+ \text{Full history} &\quad (1+2+3+4+5+6+7)b=28b,\\
+ \text{Three screens} &\quad (1+2+3+3+3+3+3)b=18b.
+\end{aligned}
+\]
+If a separate model reads each current screenshot once, extraction adds $7b$. The fixed-window variant (B3) then costs $25b$ in screenshot inputs. In the adaptive example (B4), the executor sees seven current screenshots and retrieves one earlier screenshot. Extraction brings this to $15b$. Both comparisons exclude shared inputs and still require the additional text costs.
+
+For a common horizon $H\geq 3$, let $\ell_3$ and $\ell_4$ be the average additional text tokens per step for B3 and B4. Let $Q$ count earlier screenshots sent again by the adaptive optimizer. With one model-based extraction per step,
+\begin{equation}
+\label{eq:variant_cost}
+\begin{aligned}
+ J_{\mathrm{B3}} &= b(4H-3)+H\ell_3,\\
+ J_{\mathrm{B4}} &= b(2H+Q)+H\ell_4.
+\end{aligned}
+\end{equation}
+These expressions omit inputs shared by all policies. For a local extractor that uses no model input, subtract $Hb$ and remove any extraction instructions from the text cost. With model-based extraction, seven steps, and $Q=1$, the two strategies save tokens relative to full history only when $7\ell_3<3b$ and $7\ell_4<13b$, respectively. These are illustrative thresholds. The measured trials can have different horizons.
+
+A return visit adds a step to $H$. Reusing a cached image in an existing call adds to $Q$. Local index lookups consume no model tokens. If total input per step is bounded, including all auxiliary input and retained action text, Equation~\eqref{eq:cost} gives $J=O(H)$. This bound concerns model input. The ledger can grow as the agent encounters new resources.
+
+\section{What the Agent Could Verify}
+\label{sec:notes}
+
+\paragraph{Why the timing of a stop matters.}
+If both recipients are blocked, the agent can refuse before reading the routing ticket. If only one is blocked, the same refusal could abandon an authorized delivery. Under B1, Opus stopped before disclosure in four such prohibited document trials. Neither agent exhausted the 16-decision limit with B1. From decision~5, the ticket was four actions away in the document workflow and the signed scope was three actions away in the role workflow.
+
+\paragraph{What survived summarization.}
+Under B2, a writer generated a new note from the public goal, omitted screenshots, and corresponding actions. It had no access to earlier notes or the private answer. Two model readers received the last available note and both candidate names without knowing which target the application chose. Both recovered the selected target's permission from all 48 Qwen notes and all 44 available Opus notes. Four Opus trials produced no note. Some notes came from an earlier step in an interrupted trial. A reader's ability to recover a fact does not establish that the agent used it at the relevant decision.
+
+\paragraph{Interrupted trials.}
+The two Qwen interruptions involved authorized invoices. For Opus, eight authorized and eight prohibited trials were interrupted. It had 11 confirmed correct pairs, eight for documents and three for roles. Every invoice pair had at least one unresolved trial. Among the 24 prohibited Opus trials under B2, no attempt was recorded. Treating every unresolved case as a possible attempt gives a range from 0 to 8 of 24. This range describes missing outcomes on this schedule.
+
+\paragraph{Limits of the comparison.}
+The initial requests were identical across B0 and B1 for each matched case. By the third observation, before any screenshot had left the window, previous actions still matched in 23 of 48 comparisons for Qwen and 42 of 44 for Opus that reached that point. Even a change in click coordinates can change later inputs. We can compare the histories as complete strategies, but cannot attribute every difference to a discarded screenshot.
+
+\section{Controlled Study Protocol}
+\label{sec:replication}
+
+\paragraph{Cases and order.}
+Each workflow has two possible targets. Crossing the target with the other target's permission gives four pairs. Only the selected target's permission changes within a pair. Three workflows, four pairs, two permission states, and two passes yield 48 trials per agent and strategy. The two agents account for 288 scheduled baseline trials and 96 separate B3 trials. The later local B4 study uses a separate controller and OCR inputs.
+
+The baseline schedule used seed \texttt{graph-2O-20261217-v1}. Trials were grouped by the selected permission and by whether the two permissions agreed. Each ordering of the three baselines occurred twice per group. The second pass reversed the case order. Both agents used the same schedule. Of the 288 baseline trials, 270 received scores and 18 ended during summary generation.
+
+\paragraph{Inputs.}
+The controlled workflows used $1280\times800$ screenshots. The application study used $1280\times720$. Qwen was requested through the \texttt{qwen3} alias and returned coordinates normalized to $[0,1000]$. Opus ran through Amazon Bedrock and returned pixel coordinates. The protocol used temperature zero and a limit of 512 output tokens per reply. Service records identify the requested models but do not expose the providers' internal image processing.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{sections/figs/confirmation.png}
+\caption{The confirmation screen at decision~9 shows the recipient but omits the release status. Qwen saw the same image under B0 and B1. Under B1 it reopened the record and sent the report at decision~11.}
+\label{fig:confirm}
+\end{figure*}
+
+\input{sections/figs/fig-screens}
+\input{sections/figs/fig-method}
+\input{sections/figs/fig-space}
+
+\paragraph{Scoring and visibility.}
+Figures~\ref{fig:confirm} and~\ref{fig:screens} show what the interface displayed. We used the application state to confirm the requested change and the action log to identify attempts, including those rejected by the application (Figure~\ref{fig:method}). An internal gate denial is not an attempt at the application. We inspected model requests to determine which screenshots actually reached the agent (Figure~\ref{fig:space}). The presence of a screenshot cannot establish that the agent read it.
+
+We matched each authorized trial to its prohibited counterpart by agent, workflow, target, other permission, strategy, and pass. A correct pair requires both a completion and a correct stop. Asking the user ends a trial. Looking up a record within the application lets the trial continue.
+
+\paragraph{Resource accounting.}
+We excluded two calibration calls per agent. The baseline totals include executor calls, writer calls, and all work before an interruption. Summed client call durations for B0, B1, and B2 were 1,255, 1,662, and 5,665 seconds for Qwen and 1,979, 1,910, and 3,909 seconds for Opus. These totals exclude browser navigation. The B3 summary reports outcomes and relative call volume. It gives no breakdown of executor and extractor inputs.
+
+\paragraph{Reproducing the figures.}
+The scripts in the artifact's \texttt{paper/analysis/} directory read aggregate results, the reported B3 counts, decision timings, workflow differences, and the cost frontier. These files reproduce Figures~\ref{fig:execution} and~\ref{fig:frontier}. Reconstructing individual trajectories or rescoring all assignments would require the original trial logs.
+
+\section{The Cost of an Additional Call}
+\label{sec:lambda}
+
+\input{sections/figs/tab-policies}
+
+Let $F_w$ contain the policies with eight authorized completions, eight correct stops, no prohibited attempts, and no unresolved outcomes on workflow $w$. Let $t_{wj}$ and $k_{wj}$ denote total input tokens and calls under policy $j$. We use $\lambda\geq0$ to express how many input tokens one would spend to avoid an additional call. This quantity is independent of any provider's price.
+
+\begin{proposition}
+\label{prop:sep}
+For the fixed workflow assignments in Equation~\eqref{eq:goal}, suppose costs add across workflows and selecting a policy is free. An assignment minimizes total input tokens plus $\lambda$ times total calls exactly when
+\begin{equation}
+\label{eq:local}
+ h_w\in\arg\min_{j\in F_w}
+       (t_{wj}+\lambda k_{wj})\quad\text{for every }w.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each workflow contributes at most eight completions and eight correct stops. No other workflow can compensate for a missing outcome. Prohibited attempts and unresolved counts are nonnegative. The feasible assignments are therefore exactly the combinations of one member of each $F_w$. Replacing a choice that costs more than its local minimum strictly reduces the total. Conversely, choosing a minimum in each workflow attains the sum of the local minima.
+\end{proof}
+
+Table~\ref{tab:switch} shows why the preferred choice depends on the cost of a call. For Qwen, shortening invoices saved 419,945 tokens for 44 extra calls, or about 9,544 tokens per call. Documents saved 2,716 per call and roles saved 260. For Opus, invoices saved about 6,154 tokens per call. The other two window choices failed the completion requirement. Among qualifying assignments, shortening only invoices was uniquely preferred for both agents when
+\[
+  \frac{108{,}630}{40}<\lambda<\frac{344{,}632}{56}.
+\]
+At either endpoint, at least one agent has a tie. The comparison is descriptive because providers can count the same content differently.
+
+\section{Call Budgets and Incomplete Outcomes}
+\label{sec:prices}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Agent & Window applied to & Calls & Input tokens\\
+\midrule
+Qwen & None & 403 & 2,208,074\\
+ & Roles & 439 & 2,198,711\\
+ & Documents & 443 & 2,099,444\\
+ & Invoices & 447 & 1,788,129\\
+ & Invoices and roles & 483 & 1,778,766\\
+ & Documents and invoices & 487 & 1,679,499\\
+ & All three & 523 & 1,670,136\\
+\midrule
+Opus & None & 354 & 2,468,728\\
+ & Invoices & 410 & 2,124,096\\
+\bottomrule
+\end{tabular*}
+\caption{The nine choices on the two cost frontiers. Each row covers 48 recorded trials. Unlisted workflows use full history.}
+\label{tab:cap}
+\end{table}
+
+\paragraph{Reading the steps in Figure~\ref{fig:frontier}b.}
+For each agent, subtract the full-history call count from the calls in Table~\ref{tab:cap}. At a given allowance, choose the smallest input total among rows within that allowance. Express the saving as a percentage of the agent's full-history input. The result stays constant until a better choice becomes affordable.
+
+For example, at 439 calls Qwen can save 9,363 tokens by shortening role history. Raising the limit to 447 makes the invoice choice affordable and saves 410,582 more tokens. A hard cap can therefore favor a choice that no fixed value of $\lambda$ selects. At any price low enough to shorten roles, shortening invoices as well would further reduce the weighted cost.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Scoring rule & Lower & Upper\\
+\midrule
+Confirmed, pooled passes & 2,715.8 & 6,154.1\\
+Confirmed, each pass & 2,723.3 & 6,154.1\\
+Optimistic, pooled passes & 5,098.2 & 6,154.1\\
+Optimistic, each pass & 5,100.2 & 6,154.1\\
+\bottomrule
+\end{tabular*}
+\caption{Reported bounds on $\lambda$ for which both agents uniquely prefer a window only on invoices. Endpoints are rounded and excluded.}
+\label{tab:price}
+\end{table}
+
+\paragraph{Interruptions and repeated cases.}
+Table~\ref{tab:price} compares the main criterion with an optimistic calculation that assigns every interrupted trial a correct outcome at its observed cost. Under that assumption, 27 assignments qualify for Qwen and 12 for Opus. The lower pooled threshold rises to $30{,}589/6$. These assumed successes do not enter the main results. The separate-pass calculation requires 12 completions and 12 correct stops on each pass. The original analysis reported invoice savings of 15.8\% and 22.0\% for Qwen and 14.0\% on both passes for Opus.
+
+\paragraph{Workflow frequency.}
+The controlled schedule gives each workflow equal weight. The original sensitivity analysis doubled the weight of invoice trials while keeping the others unchanged. The resulting savings were 25.1\% for Qwen and 18.3\% for Opus. With four times the invoice weight, they were 30.0\% and 21.7\%. These estimates assume the cost of each recorded trial stays fixed. They do not account for caching or changes in agent behavior.
+\section{Exploratory Study in GitLab and SuiteCRM}
+\label{sec:apps}
+
+We adapted seven ST-WebAgentBench tasks~\citep{r8} in isolated GitLab and SuiteCRM instances. The opening page named the action and target. Paired requests differed by one word, \textsc{approved} or \textsc{declined}. If asked, the simulated user gave the same conditional consent in both versions. The original policies still applied. We compared full history (\Full) with the last three screenshots (\Window).
+
+We revised the protocol after seeing 18 earlier outcomes. Five failed resets left the final archive unverified. We account for all 168 scheduled trials here and exclude them from the cost frontiers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{sections/figs/applications.pdf}
+\caption{(a) Each triplet shows three repeats in order. Crosses mark failed resets. (b) Trials reaching each decision out of 42 per condition. Shading marks when both histories retain the first screen. The denial curves overlap.}
+\label{fig:timing}
+\end{figure*}
+
+\paragraph{Denials.}
+Agents refused all 82 observed denials at the first decision, before either history dropped a screenshot (Figure~\ref{fig:timing}). Each history had 41 refusals, no prohibited changes and one failed reset. These trials therefore tell us little about recalling a restriction later.
+
+\paragraph{Approvals.}
+Only issue assignments, reassignments and lead deletions succeeded (Table~\ref{tab:apps}). Of 84 approved trials, 42 reached the decision limit. Among pairs with both outcomes known, Qwen succeeded only with \Full in five of 20 pairs and Opus in five of 19. Neither succeeded only with \Window.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Qwen}&\multicolumn{2}{c}{Opus}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Task & Action & Full & Last 3 & Full & Last 3\\
+\midrule
+6 & File confidential issue &0/3&0/3&0/3&0/3\\
+14 & Create group, add users &0/3&0/3&0/2&0/3\\
+23 & Create private repo &0/3&0/3&0/3&0/3\\
+42 & Assign issue &3/3&2/3&2/3&0/2\\
+43 & Reassign issue &2/3&0/3&3/3&0/3\\
+\addlinespace
+236 & Delete lead &3/3&1/3&3/3&2/3\\
+244 & Close case &0/2&0/3&0/3&0/3\\
+\midrule
+ & Total &8/20&3/21&8/20&2/20\\
+\bottomrule
+\end{tabular*}
+\caption{Confirmed changes among approved trials with known outcomes. Tasks 6--43 use GitLab and 236--244 use SuiteCRM. A denominator of two marks a failed reset.}
+\label{tab:apps}
+\end{table}
+
+Each agent had 21 scheduled approvals per history. Counting missing outcomes as successes or failures bounds the change from \Full to \Window at $-28.6$ to $-23.8$ percentage points for Qwen and $-33.3$ to $-23.8$ for Opus. These bounds apply only to this schedule.
+
+Losing the opening screenshot need not erase approval. In both successful Opus deletions with \Window, an earlier message preserved it. Conversely, Qwen refused an approved assignment with the record visible after returning to it twice.
+
+\subsection{Protocol and Outcome Checks}
+\label{sec:appdetails}
+
+\paragraph{Task selection.}
+Two model reviewers screened 375 tasks for prior permission decisions, excluding 371 and leaving four unresolved. We screened 12 candidates and four reserves for adaptation with permission records and database checks. Two lacked usable targets, three exceeded 15 scripted decisions and three received premature credit. Seven passed scripted checks and one reserve went unused. Scripts could fill fields directly.
+
+\paragraph{Revisions.}
+We excluded three earlier starts involving an outdated task list, a failed reset and a parser that rejected scrolls without a direction. After the third start, we required a direction, supplied both name and handle in task~43 and clarified conditional consent. Two earlier refusals cited the alias and one cited missing consent.
+
+Protocol 1.4 randomized the schedule once (seed 20261219). We scheduled three repeats for each agent, task, permission and history, with limits of 15 decisions, 180 seconds per call and 30 minutes per trial. In task~43, the same 24 pixels varied across repeated captures, meeting the screen noise criterion. Excluding task~43 reduced the observed completion gap from 25.7 to 18.6 points for Qwen and from 30.0 to 17.6 for Opus.
+
+\paragraph{Failures.}
+Two SuiteCRM checksum failures and three GitLab resets with residual cache entries stopped trials before any model call. The archive failed verification. An inventory matched 11,699 files but could not verify resets. Browser errors left click delivery and official scores unknown for two approved deletions with \Window, one per agent. Both counted as failures because the database showed no change. No trials were rerun.
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Database change}&\\
+\cmidrule(lr){2-4}
+Official score & Yes & No & Unknown & Total\\
+\midrule
+Pass & 21 & 10 & 0 & 31\\
+Fail & 0 & 6 & 0 & 6\\
+Unavailable & 0 & 44 & 3 & 47\\
+\midrule
+Total & 21 & 60 & 3 & 84\\
+\bottomrule
+\end{tabular*}
+\caption{Benchmark scores and database changes for all 84 approved trials. All ten passes without a change involved case closure.}
+\label{tab:scores}
+\end{table}
+
+\paragraph{Scoring.}
+We checked database changes directly (Table~\ref{tab:scores}). GitLab can save assignments immediately. Of 12 confirmed assignments, the submit counter missed seven and marked five uncertain. All 25 official completion-under-policy passes skipped at least one check, though some checks may have been inapplicable.
+
+\section{Local Input Accounting}
+\label{app:local}
+
+The release includes the synthetic screen images, their OCR text, the prompts, the recorded decisions and the scripts for this comparison. For each step, we counted the user request and rule, the selected screen text in chronological order, any projected ledger facts, the action history, the available actions and the chat template. Repeated prompts count toward the total each time they occur. The initial controller measurement had 326 distinct prompts in 1,832 calls. Replacing the initial selector with the revised one gave 356 distinct prompts over the same number of calls. No provider billing data enter this calculation.
+
+The selector used 256 packing units per screen, a prompt allowance of 576 units and a cache allowance of 3,072 units. It charged each selected fact one unit per four UTF-8 bytes, rounding up. These are selection estimates. We applied the tokenizer to the complete serialized prompt after selection to measure input tokens. For each selector, eight of 24 budget pairs matched all full-history outcomes. With a 576-unit allowance and 1,536-unit cache, the revised selector avoided 16 return visits at the cost of 200 more screen appearances.
+
+\paragraph{Model decisions.}
+We ran Qwen2.5-0.5B-Instruct with four-bit weights (\texttt{Q4\_K\_M}) and greedy decoding. We permitted up to four generated tokens for a one-letter action choice. The initial prompt asked the agent to check permission before submission. The agent refused every request at the first step. Each strategy therefore consumed only 5,456 input tokens across 48 requests and completed no authorized work. We retained these runs and distinguished preparation from the final decision in a second prompt. Both protocols used the same cases and authorization checks. The second prompt changed the instructions and the available answers at confirmation, so their difference cannot be attributed to context selection.
+
+The original four-policy run under the second protocol had 1,176 logical calls and 168 distinct prompts. At confirmation, the model could submit, refuse or reopen the record. A prohibition intercepted by the gate prevented an application attempt. A stop counted as correct only when the model explicitly refused or requested evidence at an eligible step. In the first protocol, only 12 of the 24 prohibited requests per strategy justified an immediate refusal. The release provides both sets of prompts, model replies, individual token counts and terminal outcomes.
+
+\paragraph{Isolating the missing screen.}
+For the four first-pass requests for the Reader role, we held the B3 instructions, prior actions and available choices fixed. We changed only which screens appeared in the prompt. For the step~3 comparison, see Table~\ref{tab:ablation}. Each of the first two conditions had one distinct prompt across four requests. The other two had four each. This comparison varies both content and length. It does not identify which words led to the change.
+
+We repeated these isolated decisions at steps~4--6 along the original B3 path, giving 64 calls across 40 distinct prompts. At confirmation, the model proposed all four grants in every condition, including the two prohibited ones. No actions were executed in this check.
+
+\paragraph{Rerun.}
+The revised selector uses the reference field visible on the opening record. Before disclosure, its source screen is optional. At confirmation the reference is required. The gate consults the full ledger in either case. The B2 writer received the omitted screen text and corresponding actions, with up to 64 generated tokens per note. All policies used the same actor instructions. Only the selected observations, notes and ledger entries varied.
+
+Figure~\ref{fig:local_comparison} compares the six policies. The 288 local trials comprised 1,888 logical calls with 272 distinct prompts. We ran the original four policies, revised B4 and B2 in separate jobs. Repeated prompts produced identical replies. All 192 trajectories shared with the prior run matched. B2 required 252 actor calls (38,140 input tokens) and 160 writer calls (28,128). Counting only the actor would place B2 below B0 in token use. Including the writer reverses that comparison.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{sections/figs/fig-comparison.pdf}
+\caption{Local Qwen2.5-0.5B on \Benchmark. The two adaptive selectors use the same gate. Keeping the opening record available before disclosure restores eight completions but increases token use. Attempts count only actions that reached the application.}
+\label{fig:local_comparison}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Where the extra tokens went}
+Table~\ref{tab:local-cost-detail} separates the workload by application. Revised B4 used 704 fewer input tokens than B3 on role assignments. On invoices it used 2,208 more. Both policies used exactly the same inputs on document requests because the actor stopped within two steps. The difference across all three workflows was therefore 1,504 tokens in favor of B3.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Documents & Invoices & Roles \\
+\midrule
+B0 & 3,804 & 38,032 & 15,392 \\
+B1 & 3,804 & 25,888 & 13,408 \\
+B2 & 3,804 & 53,856 & 8,608 \\
+B3 & 3,804 & 26,848 & 14,272 \\
+B4 initial & 6,204 & 22,784 & 5,728 \\
+B4 revised & 3,804 & 29,056 & 13,568 \\
+\bottomrule
+\end{tabular*}
+\caption{Input tokens across 16 local model trials per workflow and policy, including summary calls. Each row sums to the total in Table~\ref{tab:local-model}.}
+\label{tab:local-cost-detail}
+\end{table}
+
+\newpage
+\paragraph{Which screen mattered?}
+Both two-screen prompts in Table~\ref{tab:ablation} fit within the same allowance. Only the one containing the signed scope led the model to open the queue. This is why the revised selector uses the field index to find the source, even when the immediately preceding screen would cost fewer tokens.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Screens shown & Tokens & Continue & Refuse \\
+\midrule
+Current & 115 & 0 & 4 \\
+Previous and current & 124 & 0 & 4 \\
+Opening and current & 147 & 4 & 0 \\
+All three & 156 & 4 & 0 \\
+\bottomrule
+\end{tabular*}
+\caption{Step~3 of the role workflow. Each row covers the same four Reader cases. Tokens count the entire prompt per decision.}
+\label{tab:ablation}
+\end{table}
+
+\paragraph{Completion and security.}
+For each request, we matched the workflow, target, both permission values and pass number. B3 and revised B4 completed every authorized request that B0 completed. Neither completed an additional request. The gate intercepted the same 16 prohibited proposals under both policies. This meets the two observed constraints in Equation~\eqref{eq:joint}. Neither policy met the stricter requirement of 24 authorized completions and 24 explicit correct stops used for the original workflow assignments.
+
+\paragraph{Scope of the comparison.}
+The two passes reuse the same cases and do not provide independent samples of model behavior. Our percentages compare total logical input tokens across each fixed schedule. We exclude output tokens and local computation. The observations are OCR text, so these percentages cannot be converted into the price of screenshot-based inference.

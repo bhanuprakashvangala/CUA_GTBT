@@ -50,3 +50,7 @@ atomically when applying the change.
 ## Plug a controller into PermitTrace
 
 The [agent factory](agent.py) is the smallest text adapter. It returns a new callback for each trial. Follow the [custom agent guide](../docs/adapters.md) to replace the decision function, send images to a model or integrate the package into a different application.
+
+## Delayed target
+
+Run `python -m examples.delayed_target` after installation. The [booking example](delayed_target.py) keeps the room list available while the request is incomplete. By confirmation the record has expired. A single fresh lookup allows one booking and blocks the other.

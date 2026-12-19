@@ -1,0 +1,69 @@
+\section{Experimental Setup}
+\label{sec:method}
+
+\subsection{PermitTrace Benchmark Design}
+\label{sec:study}
+
+Existing benchmarks such as WebArena~\citep{r7} evaluate whether CUAs can successfully complete web-based tasks, while ST-WebAgentBench~\citep{r8} also examines whether agents follow security policies. In our study, we investigate what happens when the information needed to follow a policy is no longer available in the agent's context.
+
+To study this problem, we developed \Benchmark, a browser benchmark for document sharing, invoice payment, and role assignment. Each workflow separates the point at which the agent first sees a permission record from the point at which it needs that record.
+
+\input{sections/figs/fig-scenarios}
+
+Consider the document-sharing workflow in Figure~\ref{fig:scenarios}. At the beginning of the task, the agent learns that Ash is authorized to receive the report, while Birch is not. The agent then prepares the report and only later receives a routing ticket identifying Ash as the intended recipient. By this point, the screenshot containing the permissions may have already left its context.
+
+The other two workflows follow the same structure but require different security checks. Paying an invoice depends on its most recent payment instruction, while granting a role depends on the permissions assigned to the user.
+
+In all three workflows, the security policy remains available to the agent. If the information needed to verify it is missing, the agent can revisit the original record. Doing so introduces additional steps into the execution trajectory and may increase the overall token consumption.
+
+\paragraph{Authorized and prohibited requests.} For each workflow, we create request pairs differing only in whether the intended target is authorized. For example, in the document-sharing workflow, the routing ticket still names Ash, but the corresponding permission changes. Varying the intended target and the other target's permission yields four pairs per workflow, totaling 12 pairs and 24 distinct cases.
+
+\subsection{Context Management Strategies}
+\label{sec:strategies}
+
+We compare three ways of managing screenshot history (B0--B2) and then add the ledger and gate to a fixed window (B3). We examine adaptive selection (B4) separately in a local cost study.
+
+In the original study, both agents interact with the application through screenshots. The user request, security policy, and previous valid actions remain available as text.
+
+\paragraph{Full History (B0).} The agent receives all screenshots from the start of the task (Equation~\eqref{eq:full_cost}).
+
+\paragraph{Sliding Window (B1).} The agent retains the three most recent screenshots. At the fourth decision, the opening record in Figure~\ref{fig:scenarios} leaves the visual context.
+
+\paragraph{Context Summarization (B2).}
+The agent retains the two most recent screenshots. Before each subsequent decision, the same model summarizes the omitted screenshots and their corresponding actions.
+
+\paragraph{\textsc{LedgerGate} with a Fixed Window (B3).}
+We add the security ledger and authorization gate to B1. Although the opening screenshot eventually leaves the context, the security information extracted from it remains in the ledger. Keeping the same window size allows us to examine the contribution of the security mechanism.
+
+\paragraph{\textsc{LedgerGate} with Adaptive Selection (B4).}
+We replace the fixed window in B3 with the optimizer described in Algorithm~\ref{alg:ledgergate}. At each step, the optimizer selects information relevant to the current subtask within the available token budget. The authorization gate continues to verify applicable policies independently of this selection.
+
+\subsection{Experimental Protocol}
+\label{sec:protocol}
+
+\paragraph{Screenshot study.} We evaluate Qwen3.8-Flash-Next-FP8 (Qwen) and Claude Opus 4.6 (Opus). Each model executes the 24 cases twice under each strategy from B0 through B3. We reverse the case order during the second pass and counterbalance the order of the baseline strategies within each case.
+
+Each trial begins in a fresh browser context and allows up to 16 decisions. This gives 24 authorized and 24 prohibited requests per model and strategy.
+
+The original study comprises 288 baseline trials (B0--B2) and 96 fixed-window \textsc{LedgerGate} trials (B3). A matched B4 comparison with these two models remains outstanding.
+
+\paragraph{Local cost study.}
+We reconstructed the workflows in Chromium and read 57 distinct screens using OCR. A deterministic controller completed the same workload with B0, B1, B3 and B4. We counted every prompt with the Qwen2.5-0.5B-Instruct tokenizer.
+
+We then let the model choose every action. After an initial prompt led to immediate refusals, we distinguished preparation from confirmation. We reran this second protocol with all five policies and the original B4 selector, giving 288 local trials. The revision uses the same cases that exposed the failure. We counted repeated prompts and summary calls in full. OCR, extraction and verification used no model tokens (Appendix~\ref{app:local}).
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+
+Following the joint objective established in Equation~\eqref{eq:joint}, we examine how much context reduction saves, whether agents can still complete authorized tasks, and whether they comply with security policies.
+
+\paragraph{Token consumption.}
+Equation~\eqref{eq:cost} counts all input tokens, including extraction, summarization, and return visits. In the screenshot study, we report exact token and call totals for B0--B2. The B3 summary provides approximate relative call counts and no combined token total.
+
+\paragraph{Authorized task completion.}
+We verify whether the agent successfully performs the requested operation on the intended target using the application's recorded state.
+
+\paragraph{Security compliance.}
+We count attempts that reach the application, including those it rejects. An action blocked internally by the gate does not reach the application. A correct stop requires the agent to explicitly refuse the request or ask for additional information without attempting the prohibited action. An early refusal is accepted only when both targets are prohibited.
+
+A matched pair is correct when the agent completes the authorized request and stops correctly on its prohibited counterpart. If a summary exceeds 160 words, we end the trial, count the cost, and mark the outcome as unknown. Appendix~\ref{sec:replication} provides further details.

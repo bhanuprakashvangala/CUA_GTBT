@@ -1,0 +1,14 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Managing visual history.}
+GUIPruner lowers the resolution of older screenshots and prunes visual tokens~\citep{xu2026guipruner}. GUI-Geass pairs detailed crops with a low-resolution view of the whole screen~\citep{r38}. MementoGUI learns which events to summarize and which image regions to keep~\citep{zeng2026mementogui}. As \citet{r0} show, the value of remembering a screen depends in part on whether the agent can reopen it.
+
+\paragraph{Authorization after compaction.}
+ARCBench distinguishes losing a rule during compaction from violating a rule that remains visible~\citep{r1}. A summary can also lead an authorization system to mistake information from a document for a user instruction~\citep{fei2026compaction}. Our controlled trials keep the rule visible while varying how long the agent sees the evidence needed to apply it.
+
+\paragraph{Checking actions.}
+AgentSpec enforces rules at runtime~\citep{wang2025agentspec}. ShieldAgent uses interaction history and verification tools to check proposed actions~\citep{chen2025shieldagent}. CapProof verifies grants and tracks their use in a ledger~\citep{zheng2026capproof}. The ledger in \textsc{LedgerGate} stores permission records independently of the screens on which they appeared.
+
+\paragraph{Evaluating authorization.}
+ST-WebAgentBench measures task completion under policy~\citep{r8}. SudoBench and DeputyBench pair requests that require different decisions under different permissions~\citep{r17,r15}. We use the same pairing principle and reveal the target several steps after the permission record. Agents can reopen that record. We track return visits and compare total calls and input tokens alongside authorized completions and correct stops.

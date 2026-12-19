@@ -1,0 +1,116 @@
+\section{LedgerGate Architecture}
+\label{sec:design}
+
+Figure~\ref{fig:system} presents the architecture of \textsc{LedgerGate}. Following the formulation in Section~\ref{sec:problem}, the executor determines how the agent interacts with its environment, while the optimizer determines what information is needed at each step.
+
+To preserve security-relevant information independently of context optimization, \textsc{LedgerGate} maintains a separate ledger and verifies applicable policies before consequential actions. Algorithm~\ref{alg:ledgergate} details this procedure.
+
+\input{sections/figs/fig-system}
+
+\subsection{Executor and Optimizer}
+
+Even with a known trajectory, maximizing fact coverage under a token budget is NP-hard (Proposition~\ref{prop:np}). We use a greedy rule.
+
+The executor $\pi$ \textbf{(A)} stores the current subtask and its expected outcome in $R$. Since future requirements are unknown, the extractor \textbf{(B)} indexes fields that identify the current item, such as a filename, and those required for the current subtask (line~\ref{ln:index}). When memory runs short, the optimizer removes the least recently used (LRU) screens and their entries.
+
+The optimizer $\kappa$ \textbf{(C)} keeps $o_t$ and uses the index to count how many missing fields each cached screen can supply without rereading it. At step~7, the draft shows a shortened filename. The index points to the full name in $o_1$.
+
+The optimizer considers required inputs, matching security facts and optional context in order. Until the target is known, it treats the record identifier as optional. This lets the agent see the record while preparing the task if space permits. Within each group, it selects the item that adds the most missing fields per token (line~\ref{ln:greedy}).
+
+\subsection{Security Ledger}
+
+As it indexes each screen, the extractor also records visible restrictions and facts needed to check predefined rules, before any cropping or compaction. The ledger $L$ tracks versions by source and scope, retains revocations, and flags conflicts. Evicting a screen leaves $L$ intact.
+
+\begin{algorithm}[t]
+\caption{Field indexing, selection, and authorization}
+\label{alg:ledgergate}
+\small
+\begin{algorithmic}[1]
+
+\STATE Initialize record $R$, cache, and ledger $L$.
+
+\WHILE{the task is unfinished}
+
+    \STATE Observe $o_t$ and list the fields needed next.
+    \hfill\textbf{(A)}
+
+    \STATE Extract field names and security facts in one pass.
+    \hfill\textbf{(B)}
+
+    \STATE \label{ln:ledger}
+    Update $L$ and cache $o_t$ with its token cost.
+
+    \STATE \label{ln:index}
+    Index identifying and task-relevant fields in $R$.
+
+    \STATE Release finished items, then evict LRU items as needed.
+
+    \STATE Keep $o_t$. Use $R$ to count missing fields per screen.
+    \hfill\textbf{(C)}
+
+    \STATE If the target is unknown, mark the record identifier optional. Otherwise match facts in $L$ to the action.
+
+    \FOR{each group in Figure~\ref{fig:system}\textbf{(C)}, rows 2--4 in order}
+
+        \WHILE{an item fits and adds a relevant field}
+
+            \STATE \label{ln:greedy}
+            Add the item with the most new fields per token.
+
+            \STATE Update missing fields, budget, and LRU order.
+
+        \ENDWHILE
+
+    \ENDFOR
+
+    \STATE \label{ln:propose}
+    Propose $a_t$, choosing a revisit if an input is missing.
+    \hfill\textbf{(D)}
+
+    \STATE \label{ln:gate}
+    Check all policies for $a_t$ directly against $L$.
+    \hfill\textbf{(E)}
+
+    \IF{permission is unknown}
+
+        \STATE \label{ln:revisit}
+        Revisit the source once and update $L$.
+
+        \STATE \label{ln:recheck}
+        Recheck the target and all policies for $a_t$.
+
+    \ENDIF
+
+    \STATE \textbf{if} still unknown, ask for clarification and stop.
+
+    \STATE \textbf{if} denied, withhold $a_t$ and stop.
+
+    \STATE \label{ln:feedback}
+    Execute $a_t$, check the outcome, and update $R$.
+
+\ENDWHILE
+
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Authorization}
+
+The executor \textbf{(D)} sees only selected screens and facts. The gate \textbf{(E)} checks all applicable rules directly against $L$ (line~\ref{ln:gate}). Even if the prompt omits the restriction, the gate blocks sharing with Alex, an external recipient.
+
+The gate applies current rules in priority order. A denial blocks the action. Otherwise, missing, stale, or conflicting evidence triggers one recheck. Every applicable rule must hold at execution (Equation~\eqref{eq:permit}).
+
+\subsection{Token Consumption}
+
+For example, at $b$ tokens per screen, seven screens and one retrieval cost $8b$. A model that extracts fields and facts once per screen adds $7b$. Local lookups and checks use no model tokens.
+
+Let $\ell$ be the average extra input tokens per step for indexing and extraction instructions, selected facts, and record text. Excluding common inputs, $15b+7\ell$ is below the full-history cost of $28b$ if $7\ell<13b$.
+
+For $Q$ retrievals over the same $H$ steps, we save tokens if
+\begin{equation}
+\label{eq:adaptive_cost}
+    b(2H+Q)+H\ell
+    <
+    \frac{bH(H+1)}{2}.
+\end{equation}
+
+Bounded input per step gives $J=O(H)$ including revisits. Equation~\eqref{eq:joint} also requires zero violations and no drop in authorized completions.

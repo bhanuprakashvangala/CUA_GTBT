@@ -2,7 +2,7 @@
 
 import unittest
 
-from exploration import check as app
+from paper.exploration import check as app
 
 
 class ApplicationStudy(unittest.TestCase):

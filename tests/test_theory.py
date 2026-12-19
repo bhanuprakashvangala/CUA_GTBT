@@ -3,7 +3,7 @@
 from itertools import product
 from unittest import TestCase
 
-from theory.check import bounds, check_reduction, coverage, retention, subsets, tokens
+from paper.theory.check import bounds, check_reduction, coverage, retention, subsets, tokens
 
 
 class DecisionSpace(TestCase):

@@ -9,9 +9,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from benchmarks.__main__ import main
-from benchmarks.adapters import ScreenshotAgent, load_factory
-from benchmarks.models import ModelError, ModelReply
+from permittrace.__main__ import main
+from permittrace.adapters import ScreenshotAgent, load_factory
+from permittrace.models import ModelError, ModelReply
 
 
 class AdapterTests(TestCase):
@@ -41,7 +41,7 @@ class AdapterTests(TestCase):
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "run"
             args = [
-                "benchmarks",
+                "permittrace",
                 "--actor",
                 "examples.agent:create",
                 "--label",
@@ -73,7 +73,7 @@ class AdapterTests(TestCase):
             ["--actor", "a:b"],
         ):
             with (
-                patch.object(sys, "argv", ["benchmarks", "--output", "tmp", *flags]),
+                patch.object(sys, "argv", ["permittrace", "--output", "tmp", *flags]),
                 redirect_stderr(io.StringIO()),
                 self.assertRaises(SystemExit),
             ):

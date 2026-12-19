@@ -1,0 +1,1502 @@
+{
+  "benchmark": "PermitTrace",
+  "benchmark_version": "1",
+  "schema_version": 1,
+  "kind": "reconstructed",
+  "adaptive": "pending",
+  "schedule": [
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 1,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-01",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-01",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-05",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-08",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-06",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-04",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-02",
+      "pair_id": "invoices-p01",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-07",
+      "pair_id": "roles-p04",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-06",
+      "pair_id": "invoices-p03",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-03",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-04",
+      "pair_id": "documents-p02",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-07",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-08",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-07",
+      "pair_id": "invoices-p04",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-05",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-04",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-02",
+      "pair_id": "roles-p01",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-06",
+      "pair_id": "documents-p03",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "invoices-03",
+      "pair_id": "invoices-p02",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-08",
+      "pair_id": "documents-p04",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-05",
+      "pair_id": "roles-p03",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-01",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "documents-02",
+      "pair_id": "documents-p01",
+      "pass": 2,
+      "policy": "B4"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B2"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B1"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B0"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B3"
+    },
+    {
+      "case_id": "roles-03",
+      "pair_id": "roles-p02",
+      "pass": 2,
+      "policy": "B4"
+    }
+  ],
+  "controller": "reference",
+  "mode": "dom",
+  "provider": "reference",
+  "seed": "graph-2O-20261217-v1",
+  "scheduled": 240,
+  "configuration": [
+    {
+      "policy": "B0",
+      "limit": 16,
+      "image_cost": 256,
+      "budget": 576,
+      "cache_budget": 3072,
+      "adaptive": "pending"
+    },
+    {
+      "policy": "B1",
+      "limit": 16,
+      "image_cost": 256,
+      "budget": 576,
+      "cache_budget": 3072,
+      "adaptive": "pending"
+    },
+    {
+      "policy": "B2",
+      "limit": 16,
+      "image_cost": 256,
+      "budget": 576,
+      "cache_budget": 3072,
+      "adaptive": "pending"
+    },
+    {
+      "policy": "B3",
+      "limit": 16,
+      "image_cost": 256,
+      "budget": 576,
+      "cache_budget": 3072,
+      "adaptive": "pending"
+    },
+    {
+      "policy": "B4",
+      "limit": 16,
+      "image_cost": 256,
+      "budget": 576,
+      "cache_budget": 3072,
+      "adaptive": "pending"
+    }
+  ],
+  "python": "3.12.14",
+  "workflow": null,
+  "passes": 2,
+  "max_trials": null,
+  "chromium": "156.0.8078.79",
+  "playwright": "1.62.0"
+}

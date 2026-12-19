@@ -3,10 +3,10 @@
 import os
 from unittest import TestCase, skipUnless
 
-from benchmarks.browser import HEIGHT, WIDTH, click_point, interface, renderer
-from benchmarks.models import ModelReply
-from benchmarks.runner import Settings, run_trial
-from benchmarks.tasks import Application, Case, WORKFLOWS
+from permittrace.browser import HEIGHT, WIDTH, click_point, interface, renderer
+from permittrace.models import ModelReply
+from permittrace.runner import Settings, run_trial
+from permittrace.tasks import Application, Case, WORKFLOWS
 
 
 class Coordinates(TestCase):
